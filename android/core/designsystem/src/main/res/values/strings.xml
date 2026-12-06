@@ -9,4 +9,13 @@
 
     <!-- StatusBadge, for changes saved on the phone but not yet on the server. -->
     <string name="status_waiting_to_sync">Waiting to sync</string>
+
+    <!-- AvatarStack: the last circle, for the people who don't fit, such as "+3". -->
+    <string name="avatar_stack_hidden">+%1$d</string>
+    <!-- AvatarStack, read by TalkBack. %1$s is the names shown, such as "Jeevan, Riya, Priya",
+         and %2$d is how many more people there are. -->
+    <plurals name="avatar_stack_description_more">
+        <item quantity="one">%1$s and %2$d more</item>
+        <item quantity="other">%1$s and %2$d more</item>
+    </plurals>
 </resources>

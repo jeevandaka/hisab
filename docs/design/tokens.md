@@ -52,6 +52,19 @@ Dark mode keeps the same roles and never inverts meaning. The dark pending colou
 
 Bars need 3:1 against their track, and `ContrastTest` checks them. The canvas's light owed bar, `#16A34A`, measured 2.99:1, just short, so it became `#15803D` (4.56:1). The other bars pass as drawn.
 
+## Avatar colours
+
+Each person's avatar colour is picked from this list by their ID, so it's the same on every screen and phone. Keep the order (entry 2 is pink in both modes), and settle the number of colours before launch: the pick is "ID hash mod list size", so adding a colour later changes most people's colour.
+
+| # | Light (fill · initial) | Dark (fill · initial) |
+| --- | --- | --- |
+| 0 grey | `#E5E7EB` · `#374151` | `#2B3045` · `#E5E7EB` |
+| 1 indigo | `#E0E7FF` · `#3730A3` | `#2A2D5C` · `#C7D2FE` |
+| 2 pink | `#FCE7F3` · `#9D174D` | `#4A1D33` · `#F9A8D4` |
+| 3 amber | `#FEF3C7` · `#92400E` | `#3B2F14` · `#FCD34D` |
+
+The "+3" circle at the end of a stack uses the neutral tint. In a stack, each avatar has a 2 dp ring in the colour behind it (surface on a card, ground on the page). Every pair is checked by `ContrastTest`.
+
 ## Type · Inter
 
 | Style | Size / line height (sp) | Weight | Example |
@@ -71,6 +84,24 @@ Every amount uses tabular figures (in Compose: `fontFeatureSettings = "tnum"`), 
 - Corners: 12 dp for inputs and tiles · 18–20 dp for cards · fully round for buttons, chips and tabs
 - Touch targets: **48 dp minimum** (settled in Week 1). The board says 44; the spec and Material say 48. A component may look smaller, but its touch area is padded to 48 × 48 dp.
 - Icons: **Material Symbols Rounded**, weight 400, 24 dp (settled in Week 1), downloaded as XML only for the icons we use and reached through one `AppIcons` object. The canvas's 2 px stroke icons were stand-ins.
+
+## Components (Week 1)
+
+Sizes come from the design board. Where the board and the tokens disagree by a pixel or two, the tokens win, so screens share one scale.
+
+| Component | Size | Colours |
+| --- | --- | --- |
+| Primary button | 48 dp tall (52 dp large), 20 dp side padding, Body size in SemiBold | accent · onAccent |
+| Secondary button | Same, with a 1 dp border | surface · ink, `outline` border (the board drew `#D1D5DB`) |
+| Tertiary button | Text only, 8 dp side padding, 48 dp touch area | accentText |
+| Choice chip | Draws 36 dp, takes 48 dp; 14 dp side padding; Label style, SemiBold when selected | selected: accentTint · onAccentTint, `accentText` border (the board drew the accent, which is only 2.05:1 on the dark tint); not selected: surface · ink, `outline` border |
+| Segmented control | 4 dp track padding, 40 dp options, 48 dp in all; Body size (the board says 14 px) | track; selected: thumb · ink SemiBold; others: muted |
+| Surface card | 20 dp corners, 16 dp padding, flat | surface |
+| Avatar | 30 dp, initial at 40% of the circle; stacks overlap by 8 dp | the avatar colours above |
+| Icon tile | 48 dp (40 dp in expense rows), 12 dp corners, icon at half size | accent: accentTint · onAccentTint; neutral: neutralTint · onNeutralTint. The amber tile on the Groups screen is a per-group colour, decided in Week 3 |
+| Brand mark | 32 dp tile with 10 dp corners and the ₹ sign, then the name in Bold 20 sp (40 dp tile and 24 sp in the large size) | accent · onAccent, name in ink |
+
+Buttons, chips and the segmented control grow taller with the phone's font size instead of cutting their text.
 
 ## Motion
 
@@ -92,4 +123,4 @@ Rules: motion explains a change and never decorates; nothing blocks input; the s
 - Material's `primary` is used for coloured text (text buttons, links, the cursor), so it is `#4338CA` in light and `#A5B4FC` in dark, where `#4F46E5` would be too faint. Filled buttons use the accent `#4F46E5` in both modes.
 - Material 3 is the base; the theme replaces its default colours, type and shapes with these.
 - Material's `outline` slot (the border of Material's own text fields) uses the muted text colour, because `#E5E7EB` is too faint to show where an input is. Our own components use the outline token above.
-- In code, these roles are `AppColors` (ground, surface, ink, muted, accent, onAccent, accentText, accentTint, onAccentTint, accentDeep, onAccentDeep, neutralTint, onNeutralTint, track, thumb, outline, divider) and `MoneyColors` (owed, owe, pending, each with text, fill and bar), read as `AppTheme.colors` and `AppTheme.money`.
+- In code, these roles are `AppColors` (ground, surface, ink, muted, accent, onAccent, accentText, accentTint, onAccentTint, accentDeep, onAccentDeep, neutralTint, onNeutralTint, track, thumb, outline, divider, avatars) and `MoneyColors` (owed, owe, pending, each with text, fill and bar), read as `AppTheme.colors` and `AppTheme.money`.
