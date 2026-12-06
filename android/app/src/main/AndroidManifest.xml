@@ -3,6 +3,7 @@
 
     <!-- app_name comes from brand.name in gradle.properties, one per flavor. -->
     <application
+        android:name=".MainApplication"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
