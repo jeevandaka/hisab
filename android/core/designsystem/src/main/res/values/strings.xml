@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BalanceLabel. %1$s is an amount, such as ₹400, or "400 rupees" for TalkBack. -->
+    <string name="balance_you_owe">you owe</string>
+    <string name="balance_you_owe_amount">you owe %1$s</string>
+    <string name="balance_you_are_owed">you\'re owed</string>
+    <string name="balance_you_are_owed_amount">you\'re owed %1$s</string>
+    <string name="balance_settled_up">settled up</string>
+
+    <!-- StatusBadge, for changes saved on the phone but not yet on the server. -->
+    <string name="status_waiting_to_sync">Waiting to sync</string>
+</resources>
