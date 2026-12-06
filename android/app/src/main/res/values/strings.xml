@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Labels on the build info screen. The app's name comes from app_name, made by Gradle. -->
+    <!-- Labels in the catalog's Build section. The app's name comes from app_name, made by Gradle. -->
     <string name="build_info_version">Version</string>
     <string name="build_info_variant">Flavor and build type</string>
     <string name="build_info_application_id">Application ID</string>
     <string name="build_info_server">Server address</string>
+
+    <!-- The catalog's sample of a sentence that names the product, from the Settle up design.
+         %1$s is the product name: never type it here, brandString() fills it in. -->
+    <string name="catalog_brand_sentence">%1$s never holds your money.</string>
 </resources>

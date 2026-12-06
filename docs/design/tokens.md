@@ -81,6 +81,7 @@ Every amount uses tabular figures (in Compose: `fontFeatureSettings = "tnum"`), 
 ## Shape, spacing and touch
 
 - Spacing scale (dp): 4 · 8 · 12 · 16 · 20 · 24 · 32
+- Screen side margins: 20 dp (`lg`) on every app screen; the Welcome screen uses 24 dp (`xl`)
 - Corners: 12 dp for inputs and tiles · 18–20 dp for cards · fully round for buttons, chips and tabs
 - Touch targets: **48 dp minimum** (settled in Week 1). The board says 44; the spec and Material say 48. A component may look smaller, but its touch area is padded to 48 × 48 dp.
 - Icons: **Material Symbols Rounded**, weight 400, 24 dp (settled in Week 1), downloaded as XML only for the icons we use and reached through one `AppIcons` object. The canvas's 2 px stroke icons were stand-ins.

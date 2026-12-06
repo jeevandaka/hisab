@@ -544,12 +544,14 @@ BRAND     [₹] Hisaab        the accent shades ▇▇▇▇▇▇
 COLOURS   ground · surface · ink · muted · …   (hex code + contrast)
 MONEY     owed · owe · pending   (text, fill, bar)
 TYPE      ₹13,200 · Goa Trip · Who owes whom · …
+SPACE     4 · 8 · 12 · 16 · 20 · 24 · 32 dp, and the three corner shapes
 BUTTONS   ( Settle up )  ( Paid in cash )  Remind
 CHIPS     ( Food )  ( Travel )  ( Rent )
 TABS      [ Equal | Exact | Percent ]
 BALANCES  you owe ₹400 · you're owed ₹1,800 · ✓ settled up
 STATUS    ◷ Waiting to sync
 PEOPLE    (J)(R)(P)(A)
+ICONS     every icon in AppIcons, and the icon tiles
 CARD      a sample group card
 MOTION    press-and-hold demo
 BUILD     dev · com.jeevandaka.hisab.dev · 0.1.0-dev · http://10.0.2.2:8080/
@@ -931,6 +933,8 @@ sequenceDiagram
 | `ContrastTest` | Every text colour is readable on its background, in light and dark: 4.5:1, or 3:1 for big text and money bars. It will flag one pair on day one: the light "owed" bar `#16A34A` on its grey track is 2.99:1, so I'll propose `#15803D` | Unit test |
 | `TouchTargetTest` | Everything clickable is at least 48 × 48 dp to touch | Compose test on the laptop, using **Robolectric** (runs Android code without a phone) |
 | `AmountTextSemanticsTest` | TalkBack says "13200 rupees", not "rupee sign 13 comma 200" | Compose test on the laptop |
+| `ControlsSemanticsTest`, `AvatarTest` | TalkBack hears which tab or chip is selected ("1 of 3") and reads a stack of avatars as one phrase; initials and avatar colours come out right, even for an ID whose hash is negative | Compose test on the laptop, and unit tests |
+| `CatalogScreenTest`, `ThemeChoiceTest`, `CatalogFormatTest` | The catalog opens and draws every component in light and dark; its switch forces dark and light; its hex codes, contrast ratios and type sizes are worked out from the real tokens, and a ratio is rounded down so a fail never shows as a pass | Compose test on the laptop, and unit tests |
 | Android Lint, with the Compose lint rules | Common Compose mistakes, such as a missing `modifier` parameter or parameters in the wrong order | Code check in CI |
 | Brand guard | "Hisaab" is typed only in `gradle.properties` | CI |
 | R8 build | The shrunk Prod app still builds | CI |

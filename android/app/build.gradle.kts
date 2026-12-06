@@ -32,6 +32,9 @@ android {
         resValues = true // the app_name text, made from brand.name
     }
 
+    // Robolectric tests need the app's resources: strings, icons and the Inter font.
+    testOptions.unitTests.isIncludeAndroidResources = true
+
     // Three environments. Different app IDs make them three separate apps on one phone.
     flavorDimensions += "environment"
     productFlavors {
@@ -88,4 +91,10 @@ dependencies {
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    // Declares the empty activity that Compose tests open their content in. Debug builds only.
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
