@@ -1,0 +1,22 @@
+# Formatting rules. Spotless runs ktlint with these, and Android Studio reads them too.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{kt,kts}]
+# The style Android Studio formats with, so the IDE and CI agree.
+ktlint_code_style = android_studio
+# Composable functions are named like classes (PrimaryButton), which is the Compose convention.
+ktlint_function_naming_ignore_when_annotated_with = Composable
+
+[*.{xml,yml,yaml,toml}]
+indent_size = 4
+
+[*.{yml,yaml}]
+indent_size = 2

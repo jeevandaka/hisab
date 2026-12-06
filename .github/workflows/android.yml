@@ -1,0 +1,91 @@
+# Checks every pull request and every push to main that touches the Android app.
+# Week 1, Topic 9 explains each step.
+name: android
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# A newer push to the same branch cancels the run that is still going.
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Decide here, inside the workflow, whether android/ changed. If a path filter on the
+  # trigger skipped the whole workflow, a required "android" check would wait forever and
+  # block docs-only pull requests. A job skipped by an "if" counts as passed instead.
+  changes:
+    name: Did android/ change?
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      android: ${{ steps.filter.outputs.android }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            android:
+              - 'android/**'
+              - 'scripts/brand-guard.sh'
+              - '.github/workflows/android.yml'
+
+  android:
+    name: android
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Brand guard
+        working-directory: .
+        run: ./scripts/brand-guard.sh
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Caches Gradle's downloads between runs, and checks that the wrapper jar is genuine.
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Formatting (Spotless with ktlint)
+        run: ./gradlew spotlessCheck
+
+      - name: Lint (with the Compose lint rules)
+        run: ./gradlew lintDevDebug
+
+      - name: Unit tests
+        run: ./gradlew testDevDebugUnitTest
+
+      - name: Build Dev (debug) and Prod (release, shrunk by R8)
+        run: ./gradlew assembleDevDebug assembleProdRelease
+
+      # The Dev app, ready to install on a phone, kept for a week.
+      - name: Upload the Dev app
+        uses: actions/upload-artifact@v7
+        with:
+          name: hisab-dev-debug-apk
+          path: android/app/build/outputs/apk/dev/debug/*.apk
+          retention-days: 7
+
+      - name: Upload reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-reports
+          path: android/**/build/reports/
+          retention-days: 7

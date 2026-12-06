@@ -20,6 +20,7 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 // which Android version's rules to check against.
                 testOptions.targetSdk = AndroidSdk.TARGET
                 lint.targetSdk = AndroidSdk.TARGET
+                lint.abortOnError = true
             }
         }
     }

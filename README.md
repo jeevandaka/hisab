@@ -49,6 +49,8 @@ The app comes in three versions that install side by side: **Hisaab Dev**, **His
 
 The command line needs JDK 17 or newer (Android Studio's own JDK works) and the SDK location in `android/local.properties`. Android Studio writes that file the first time it opens the project.
 
+**Or install the copy that GitHub built.** Every green run of the `android` check keeps the Dev app for 7 days. Open the run (from the repo's **Actions** tab, or a pull request's **Checks** tab), go to its **Summary** page, download `hisab-dev-debug-apk` under **Artifacts**, unzip it, and copy the `.apk` to your phone. Opening it there asks you to allow installs from that app (for example Files) once.
+
 **If something goes wrong:**
 
 - *"SDK location not found":* open the project once in Android Studio, or create `android/local.properties` with one line: `sdk.dir=` followed by your SDK folder.
