@@ -1,0 +1,44 @@
+# Every library and plugin version, written down once. Modules refer to these by name,
+# for example libs.androidx.activity.compose, so an upgrade is a one-line change.
+# Versions checked on 6 Dec 2026.
+
+[versions]
+# Android Gradle Plugin (AGP). Upgrade it together with Android Studio.
+agp = "9.5.3"
+# AGP has Kotlin built in. The Compose compiler plugin below uses this version, and so
+# does built-in Kotlin. 2.5.0 is out; we move after its first patch release.
+kotlin = "2.4.21"
+# KSP runs code generators such as Hilt's. Since 2.3 it no longer has to match Kotlin.
+ksp = "2.3.15"
+hilt = "2.61"
+composeBom = "2026.11.01"
+androidxActivity = "1.13.0"
+
+[libraries]
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "androidxActivity" }
+
+# Compose: the BOM sets the version of every library below that has no version.
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
+kotlin-metadata-jvm = { group = "org.jetbrains.kotlin", name = "kotlin-metadata-jvm", version.ref = "kotlin" }
+
+# Used only by build-logic, to compile our convention plugins.
+android-gradle-api = { group = "com.android.tools.build", name = "gradle-api", version.ref = "agp" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+
+# Our own convention plugins, from build-logic. They have no version: they are part of this build.
+hisab-android-application = { id = "hisab.android.application" }
+hisab-android-library = { id = "hisab.android.library" }
+hisab-android-compose = { id = "hisab.android.compose" }
+hisab-android-hilt = { id = "hisab.android.hilt" }
