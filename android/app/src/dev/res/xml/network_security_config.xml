@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Dev only. The server on your laptop has no HTTPS certificate, so the Dev app may use plain
+    HTTP. Staging and Prod don't have this file, so Android allows them HTTPS only.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
