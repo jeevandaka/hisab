@@ -20,4 +20,6 @@ android {
 dependencies {
     // The design system builds on Material 3, and every module that uses it sees Material too.
     api(libs.androidx.compose.material3)
+
+    testImplementation(libs.junit)
 }

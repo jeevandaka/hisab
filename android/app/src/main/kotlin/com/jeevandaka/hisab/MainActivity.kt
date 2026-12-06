@@ -4,9 +4,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.material3.MaterialTheme
 import com.jeevandaka.hisab.buildinfo.BuildInfo
 import com.jeevandaka.hisab.buildinfo.BuildInfoScreen
+import com.jeevandaka.hisab.core.designsystem.theme.AppTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -26,7 +26,8 @@ class MainActivity : ComponentActivity() {
         // Draw behind the status and navigation bars. The screen keeps its text clear of them.
         enableEdgeToEdge()
         setContent {
-            MaterialTheme {
+            // Our theme: light or dark following the phone, with our colours, Inter and shapes.
+            AppTheme {
                 BuildInfoScreen(buildInfo = buildInfo)
             }
         }

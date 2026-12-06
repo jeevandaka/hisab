@@ -1,19 +1,19 @@
 package com.jeevandaka.hisab.buildinfo
 
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.jeevandaka.hisab.R
+import com.jeevandaka.hisab.core.designsystem.theme.AppTheme
 
 /**
  * A plain screen that shows which build you opened and the server it talks to.
@@ -21,17 +21,18 @@ import com.jeevandaka.hisab.R
  */
 @Composable
 fun BuildInfoScreen(buildInfo: BuildInfo, modifier: Modifier = Modifier) {
-    Surface(modifier = modifier.fillMaxSize()) {
+    Surface(modifier = modifier.fillMaxSize(), color = AppTheme.colors.ground) {
         Column(
             // The app draws behind the system bars (edge to edge), so keep the text clear of them.
             modifier = Modifier
                 .safeDrawingPadding()
-                .padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(AppTheme.spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(AppTheme.spacing.md)
         ) {
             Text(
                 text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.headlineSmall
+                style = AppTheme.type.title,
+                color = AppTheme.colors.ink
             )
             BuildInfoRow(
                 label = stringResource(R.string.build_info_version),
@@ -56,28 +57,25 @@ fun BuildInfoScreen(buildInfo: BuildInfo, modifier: Modifier = Modifier) {
 @Composable
 private fun BuildInfoRow(label: String, value: String, modifier: Modifier = Modifier) {
     Column(modifier = modifier) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Text(text = value, style = MaterialTheme.typography.bodyLarge)
+        Text(text = label, style = AppTheme.type.label, color = AppTheme.colors.muted)
+        Text(text = value, style = AppTheme.type.body, color = AppTheme.colors.ink)
     }
 }
 
-@Preview(showBackground = true)
+private val PreviewBuildInfo = BuildInfo(
+    flavor = "dev",
+    buildType = "debug",
+    applicationId = "com.jeevandaka.hisab.dev",
+    versionName = "0.1.0-dev",
+    versionCode = 1,
+    baseUrl = "http://10.0.2.2:8080/"
+)
+
+@Preview(name = "Light")
+@Preview(name = "Dark", uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun BuildInfoScreenPreview() {
-    MaterialTheme {
-        BuildInfoScreen(
-            buildInfo = BuildInfo(
-                flavor = "dev",
-                buildType = "debug",
-                applicationId = "com.jeevandaka.hisab.dev",
-                versionName = "0.1.0-dev",
-                versionCode = 1,
-                baseUrl = "http://10.0.2.2:8080/"
-            )
-        )
+    AppTheme {
+        BuildInfoScreen(buildInfo = PreviewBuildInfo)
     }
 }

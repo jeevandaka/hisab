@@ -16,6 +16,10 @@ Taken from the design system board (`screens/09-design-system.png`). Week 1 turn
 | Owed (text · fill) | `#166534` · `#DCFCE7` | "you're owed", "gets back" |
 | Owe, coral (text · fill) | `#C2410C` · `#FFEDD5` | "you owe", "owes" |
 | Pending (text · fill) | `#92400E` · `#FEF3C7` | "Waiting to sync" |
+| Neutral tint (fill · on it) | `#F3F4F6` · `#374151` | Neutral icon tiles and avatars; the track behind balance bars |
+| Track · thumb | `#E8EAF2` · `#FFFFFF` | Segmented control: the track, and the selected part on it |
+| Outline | `#E5E7EB` | Borders of inputs, chips and outlined buttons |
+| Divider | `#EEF0F4` | Thin lines between rows |
 
 ## Colour · dark
 
@@ -30,6 +34,11 @@ Taken from the design system board (`screens/09-design-system.png`). Week 1 turn
 | Owe (text · fill) | `#FB923C` · `#3A2414` |
 | Pending (text · fill) | `#FCD34D` · `#3B2F14` |
 | Primary | `#4F46E5` |
+| Primary tint (fill · on it) | `#2A2D5C` · `#C7D2FE` |
+| Primary deep | `#312E81` (same as light) |
+| Neutral tint (fill · on it) | `#252A3D` · `#D1D5DB` |
+| Track · thumb | `#1F2337` · `#2B3045` |
+| Outline · divider | `#262B40` · `#262B40` |
 
 Dark mode keeps the same roles and never inverts meaning. The dark pending colours come from the dark canvas; the owed and owe fills were added in Week 1, and every pair is checked by `ContrastTest`.
 
@@ -37,10 +46,11 @@ Dark mode keeps the same roles and never inverts meaning. The dark pending colou
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| Owed bar | `#16A34A` (from the Balances canvas) | `#22C55E` |
+| Owed bar | `#15803D` (the canvas had `#16A34A`) | `#22C55E` |
 | Owe bar | `#EA580C` (from the Balances canvas) | `#F97316` |
+| Track behind the bars | `#F3F4F6` (neutral tint) | `#252A3D` (neutral tint) |
 
-Bars need 3:1 against their track. `ContrastTest` checks them; the light owed bar is expected to need a darker green (`#15803D`), proposed in the PR that adds the test.
+Bars need 3:1 against their track, and `ContrastTest` checks them. The canvas's light owed bar, `#16A34A`, measured 2.99:1, just short, so it became `#15803D` (4.56:1). The other bars pass as drawn.
 
 ## Type · Inter
 
@@ -81,3 +91,5 @@ Rules: motion explains a change and never decorates; nothing blocks input; the s
 - Money colours are fixed and live outside Material's colour scheme. Dynamic colour is off for the whole app, so owe and owed look the same on every phone.
 - Material's `primary` is used for coloured text (text buttons, links, the cursor), so it is `#4338CA` in light and `#A5B4FC` in dark, where `#4F46E5` would be too faint. Filled buttons use the accent `#4F46E5` in both modes.
 - Material 3 is the base; the theme replaces its default colours, type and shapes with these.
+- Material's `outline` slot (the border of Material's own text fields) uses the muted text colour, because `#E5E7EB` is too faint to show where an input is. Our own components use the outline token above.
+- In code, these roles are `AppColors` (ground, surface, ink, muted, accent, onAccent, accentText, accentTint, onAccentTint, accentDeep, onAccentDeep, neutralTint, onNeutralTint, track, thumb, outline, divider) and `MoneyColors` (owed, owe, pending, each with text, fill and bar), read as `AppTheme.colors` and `AppTheme.money`.

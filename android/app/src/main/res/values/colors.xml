@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The same as AppColors.ground in light mode (core/designsystem). Change both together. -->
+    <color name="window_background">#F5F6FA</color>
+</resources>
