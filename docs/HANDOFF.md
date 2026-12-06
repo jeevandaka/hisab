@@ -38,15 +38,15 @@ Full reasoning for each sits in the Build Plan and the Product Spec.
 - [ ] Weekly gates OK as written?
 - [ ] Start Week 1 on Mon 7 Dec 2026?
 
-## Small mismatches to fix in the Week 1 doc
+## Small mismatches (settled in Week 1)
 
-Found while packing this handoff:
+Found while packing this handoff, and settled in `docs/weeks/week-01.md`:
 
-1. **Module timing.** The Build Plan's modules table adds `:core:designsystem` and `:build-logic` in Week 2, but its Week 1 section builds the design system and convention plugins in Week 1. Follow the Week 1 section and fix the table.
-2. **Touch targets.** The design board says 44 px; the spec and Material say 48 dp. Use 48 dp.
-3. **Icons.** The spec says Material Symbols Rounded; the canvas uses 2 px stroke icons as stand-ins. Pick one in Week 1.
-4. **Names.** The Claude Code project is "hisab"; the docs use "hisaab" for the repo folder and the app ID (`com.<you>.hisaab`). Decide both once.
-5. **Building Android in the cloud.** Cloud threads need a JDK and the Android SDK to run Gradle. Add them to the project's environment setup script in Week 1, or run threads on Jeevan's computer through Remote Control.
+1. **Module timing.** ~~The Build Plan's modules table adds `:core:designsystem` and `:build-logic` in Week 2, but its Week 1 section builds them in Week 1.~~ **Settled:** Week 1 builds `:app`, `:core:designsystem` and `build-logic`; `:core:model` moves to Week 2. The table is fixed.
+2. **Touch targets.** ~~The design board says 44 px; the spec and Material say 48 dp.~~ **Settled:** 48 dp, checked by a test.
+3. **Icons.** ~~Material Symbols Rounded in the spec, 2 px stroke stand-ins on the canvas.~~ **Settled:** Material Symbols Rounded, as XML behind one `AppIcons` object.
+4. **Names.** ~~"hisab" for the project, "hisaab" in the docs.~~ **Settled:** the codename `hisab` for the repo, app ID (`com.jeevandaka.hisab`) and packages; the product name is typed once in `android/gradle.properties`. See `docs/adr/0001-codename-and-brand.md`.
+5. **Building Android in the cloud.** ~~Cloud threads need a JDK and the Android SDK.~~ **Settled:** a separate cloud environment for this project that can reach Google's download hosts; GitHub Actions stays the judge for every PR, and Remote Control is the fallback.
 
 ## The originals in claude.ai
 

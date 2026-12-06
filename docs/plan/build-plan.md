@@ -191,21 +191,21 @@ Inside the app, the UI and data layers both depend on the domain layer, never th
 | Module | Holds | Added in |
 | --- | --- | --- |
 | `:app` | Navigation host, Hilt setup, flavors | Week 1 |
-| `:core:model` | `Money`, splits, domain models (pure Kotlin; multiplatform in Week 25) | Week 1 |
-| `:core:designsystem` | Theme, colours, type, shared components | Week 2 |
-| `:core:ui` | Shared UI pieces (loading, empty and error states) | Week 2 |
-| `:core:network` | Retrofit, OkHttp, DTOs, auth interceptor | Week 2 |
-| `:core:database` | Room database, entities, DAOs, migrations | Week 2 |
-| `:core:data` | Repositories, mappers, sync | Week 2 |
+| `:core:model` | `Money`, splits, domain models (pure Kotlin; multiplatform in Week 25) | Week 2 |
+| `:core:designsystem` | Theme, colours, type, shared components | Week 1 |
+| `:core:ui` | Shared UI pieces (loading, empty and error states) | When first needed (about Week 3) |
+| `:core:network` | Retrofit, OkHttp, DTOs, auth interceptor | When first needed (about Week 4) |
+| `:core:database` | Room database, entities, DAOs, migrations | When first needed (about Week 8) |
+| `:core:data` | Repositories, mappers, sync | When first needed (about Week 3, for the fake repositories) |
 | `:core:datastore` | Encrypted token and settings storage | Week 4 |
 | `:core:domain` | Use cases | Week 5 |
 | `:core:testing` | Fakes and test rules | Week 12 |
 | `:feature:auth`, `groups`, `expenses`, `balances`, `activity` | One module per feature | Weeks 4–10 |
 | `:feature:assistant`, `receipts`, `search` | AI features | Weeks 16–21 |
-| `:build-logic` | Convention plugins (shared Gradle config) | Week 2 |
+| `build-logic` (an included build, not a module) | Convention plugins (shared Gradle config) | Week 1 |
 | `:benchmark` | Macrobenchmark and Baseline Profile | Week 14 |
 
-Modules give faster builds and clear boundaries — a feature can't reach into another's internals. The cost is setup, so we add a module only when a feature needs one.
+Modules give faster builds and clear boundaries — a feature can't reach into another's internals. The cost is setup, so we add a module only when a feature needs one. "When first needed" rows get their real week when that week's doc is written.
 
 ### Backend: layers and packages
 

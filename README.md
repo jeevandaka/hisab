@@ -6,7 +6,7 @@ The code for **Hisaab** (a working name), an Android app that splits group expen
 
 ## Status
 
-Week 1 (7 to 13 Dec 2026): setting up the repo, the Android project, the design system and the automatic checks.
+Week 1 (6 to 13 Dec 2026): setting up the repo, the Android project, the design system and the automatic checks. The plan: [`docs/weeks/week-01.md`](docs/weeks/week-01.md).
 
 ## Where things are
 
@@ -16,6 +16,9 @@ Week 1 (7 to 13 Dec 2026): setting up the repo, the Android project, the design 
 | `docs/plan/build-plan.md` | The roadmap, the architecture and the 26-week plan |
 | `docs/spec/product-spec.md` | What the app does: features, screens and journeys |
 | `docs/design/` | The screen designs and the design tokens |
+| `docs/weeks/` | One plan per week, written before the code |
+| `docs/brand.md` | Where the product name lives, and what a rename touches |
+| `docs/adr/` | One-page records of the big decisions |
 | `docs/HANDOFF.md` | How the plan was made, and the decisions behind it |
 
 ## How changes get in
