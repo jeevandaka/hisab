@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hisaab · Design system v0.1</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#4338CA}a:hover{color:#3730A3}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width: 1200px; height: 1600px; background: #F5F6FA; font-family: Inter, system-ui, sans-serif; color: #111827; padding: 48px; display: flex; flex-direction: column; gap: 32px">
+  <header>
+    <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em">Hisaab design system · v0.1</h1>
+    <p style="margin: 6px 0 0; font-size: 15px; line-height: 22px; color: #4B5563">Calm indigo, exact money. Inter with tabular figures, one brand accent, and money colours that always come with words.</p>
+  </header>
+
+  <section aria-label="Colour, light theme">
+    <h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: #4B5563">COLOUR · LIGHT</h2>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px">
+      <div style="background: #FFFFFF; border-radius: 16px; overflow: hidden; border: 1px solid #E5E7EB"><div style="height: 56px; background: #4F46E5"></div><div style="padding: 10px 12px"><div style="font-size: 14px; font-weight: 600">Primary</div><div class="num" style="font-size: 13px; color: #4B5563">#4F46E5</div><div style="font-size: 12px; color: #4B5563; margin-top: 2px">Buttons, links, selection</div></div></div>
+      <div style="background: #FFFFFF; border-radius: 16px; overflow: hidden; border: 1px solid #E5E7EB"><div style="height: 56px; background: #312E81"></div><div style="padding: 10px 12px"><div style="font-size: 14px; font-weight: 600">Primary deep</div><div class="num" style="font-size: 13px; color: #4B5563">#312E81</div><div style="font-size: 12px; color: #4B5563; margin-top: 2px">Overall balance card</div></div></div>
+      <div style="background: #FFFFFF; border-radius: 16px; overflow: hidden; border: 1px solid #E5E7EB"><div style="height: 56px; background: #E0E7FF"></div><div style="padding: 10px 12px"><div style="font-size: 14px; font-weight: 600">Primary tint</div><div class="num" style="font-size: 13px; color: #4B5563">#E0E7FF</div><div style="font-size: 12px; color: #4B5563; margin-top: 2px">Selected states, icon tiles</div></div></div>
+      <div style="background: #FFFFFF; border-radius: 16px; overflow: hidden; border: 1px solid #E5E7EB"><div style="height: 56px; background: #111827"></div><div style="padding: 10px 12px"><div style="font-size: 14px; font-weight: 600">Ink</div><div class="num" style="font-size: 13px; color: #4B5563">#111827</div><div style="font-size: 12px; color: #4B5563; margin-top: 2px">Main text</div></div></div>
+      <div style="background: #FFFFFF; border-radius: 16px; overflow: hidden; border: 1px solid #E5E7EB"><div style="height: 56px; background: #4B5563"></div><div style="padding: 10px 12px"><div style="font-size: 14px; font-weight: 600">Muted</div><div class="num" style="font-size: 13px; color: #4B5563">#4B5563</div><div style="font-size: 12px; color: #4B5563; margin-top: 2px">Secondary text (7.6:1)</div></div></div>
+      <div style="background: #FFFFFF; border-radius: 16px; overflow: hidden; border: 1px solid #E5E7EB"><div style="height: 56px; background: #F5F6FA; border-bottom: 1px solid #E5E7EB"></div><div style="padding: 10px 12px"><div style="font-size: 14px; font-weight: 600">Ground</div><div class="num" style="font-size: 13px; color: #4B5563">#F5F6FA</div><div style="font-size: 12px; color: #4B5563; margin-top: 2px">App background</div></div></div>
+      <div style="background: #FFFFFF; border-radius: 16px; overflow: hidden; border: 1px solid #E5E7EB"><div style="height: 56px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB"></div><div style="padding: 10px 12px"><div style="font-size: 14px; font-weight: 600">Surface</div><div class="num" style="font-size: 13px; color: #4B5563">#FFFFFF</div><div style="font-size: 12px; color: #4B5563; margin-top: 2px">Cards, sheets, nav</div></div></div>
+      <div style="background: #FFFFFF; border-radius: 16px; overflow: hidden; border: 1px solid #E5E7EB"><div style="height: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><div style="background: #166534"></div><div style="background: #DCFCE7"></div></div><div style="padding: 10px 12px"><div style="font-size: 14px; font-weight: 600">Owed</div><div class="num" style="font-size: 13px; color: #4B5563">#166534 · #DCFCE7</div><div style="font-size: 12px; color: #4B5563; margin-top: 2px">"you're owed", "gets back"</div></div></div>
+      <div style="background: #FFFFFF; border-radius: 16px; overflow: hidden; border: 1px solid #E5E7EB"><div style="height: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><div style="background: #C2410C"></div><div style="background: #FFEDD5"></div></div><div style="padding: 10px 12px"><div style="font-size: 14px; font-weight: 600">Owe (coral)</div><div class="num" style="font-size: 13px; color: #4B5563">#C2410C · #FFEDD5</div><div style="font-size: 12px; color: #4B5563; margin-top: 2px">"you owe", "owes"</div></div></div>
+      <div style="background: #FFFFFF; border-radius: 16px; overflow: hidden; border: 1px solid #E5E7EB"><div style="height: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><div style="background: #92400E"></div><div style="background: #FEF3C7"></div></div><div style="padding: 10px 12px"><div style="font-size: 14px; font-weight: 600">Pending</div><div class="num" style="font-size: 13px; color: #4B5563">#92400E · #FEF3C7</div><div style="font-size: 12px; color: #4B5563; margin-top: 2px">"Waiting to sync"</div></div></div>
+    </div>
+  </section>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+    <section aria-label="Colour, dark theme" style="background: #0D0F1A; border-radius: 20px; padding: 24px; color: #F3F4F6">
+      <h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: #A1A7B8">COLOUR · DARK</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <div style="background: #171A2B; border: 1px solid #262B40; border-radius: 14px; overflow: hidden"><div style="height: 44px; background: #0D0F1A; border-bottom: 1px solid #262B40"></div><div style="padding: 8px 10px"><div style="font-size: 13px; font-weight: 600">Ground</div><div class="num" style="font-size: 12px; color: #A1A7B8">#0D0F1A</div></div></div>
+        <div style="background: #171A2B; border: 1px solid #262B40; border-radius: 14px; overflow: hidden"><div style="height: 44px; background: #171A2B; border-bottom: 1px solid #262B40"></div><div style="padding: 8px 10px"><div style="font-size: 13px; font-weight: 600">Surface</div><div class="num" style="font-size: 12px; color: #A1A7B8">#171A2B</div></div></div>
+        <div style="background: #171A2B; border: 1px solid #262B40; border-radius: 14px; overflow: hidden"><div style="height: 44px; background: #F3F4F6"></div><div style="padding: 8px 10px"><div style="font-size: 13px; font-weight: 600">Ink</div><div class="num" style="font-size: 12px; color: #A1A7B8">#F3F4F6</div></div></div>
+        <div style="background: #171A2B; border: 1px solid #262B40; border-radius: 14px; overflow: hidden"><div style="height: 44px; background: #A1A7B8"></div><div style="padding: 8px 10px"><div style="font-size: 13px; font-weight: 600">Muted</div><div class="num" style="font-size: 12px; color: #A1A7B8">#A1A7B8</div></div></div>
+        <div style="background: #171A2B; border: 1px solid #262B40; border-radius: 14px; overflow: hidden"><div style="height: 44px; background: #A5B4FC"></div><div style="padding: 8px 10px"><div style="font-size: 13px; font-weight: 600">Accent text</div><div class="num" style="font-size: 12px; color: #A1A7B8">#A5B4FC</div></div></div>
+        <div style="background: #171A2B; border: 1px solid #262B40; border-radius: 14px; overflow: hidden"><div style="height: 44px; background: #4ADE80"></div><div style="padding: 8px 10px"><div style="font-size: 13px; font-weight: 600">Owed</div><div class="num" style="font-size: 12px; color: #A1A7B8">#4ADE80</div></div></div>
+        <div style="background: #171A2B; border: 1px solid #262B40; border-radius: 14px; overflow: hidden"><div style="height: 44px; background: #FB923C"></div><div style="padding: 8px 10px"><div style="font-size: 13px; font-weight: 600">Owe</div><div class="num" style="font-size: 12px; color: #A1A7B8">#FB923C</div></div></div>
+        <div style="background: #171A2B; border: 1px solid #262B40; border-radius: 14px; overflow: hidden"><div style="height: 44px; background: #4F46E5"></div><div style="padding: 8px 10px"><div style="font-size: 13px; font-weight: 600">Primary</div><div class="num" style="font-size: 12px; color: #A1A7B8">#4F46E5</div></div></div>
+      </div>
+      <p style="margin: 16px 0 0; font-size: 13px; line-height: 20px; color: #A1A7B8">Dark mode keeps the same roles, never inverts meaning. Owe and owed always carry a word and a sign.</p>
+    </section>
+
+    <section aria-label="Type scale" style="background: #FFFFFF; border-radius: 20px; padding: 24px">
+      <h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: #4B5563">TYPE · INTER</h2>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #EEF0F4"><span class="num" style="font-size: 40px; line-height: 48px; font-weight: 700; letter-spacing: -0.02em">₹13,200</span><span style="font-size: 12px; color: #4B5563; text-align: right">Display · 40/48 · Bold · tabular</span></div>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #EEF0F4"><span style="font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.01em">Goa Trip</span><span style="font-size: 12px; color: #4B5563">Title · 24/30 · Bold</span></div>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #EEF0F4"><span style="font-size: 17px; line-height: 24px; font-weight: 600">Who owes whom</span><span style="font-size: 12px; color: #4B5563">Heading · 17/24 · Semibold</span></div>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #EEF0F4"><span style="font-size: 15px; line-height: 22px">Dinner at the shack</span><span style="font-size: 12px; color: #4B5563">Body · 15/22 · Regular</span></div>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #EEF0F4"><span style="font-size: 13px; line-height: 18px; font-weight: 500">Paid by you</span><span style="font-size: 12px; color: #4B5563">Label · 13/18 · Medium</span></div>
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0"><span style="font-size: 12px; line-height: 16px; font-weight: 500; color: #4B5563">you owe</span><span style="font-size: 12px; color: #4B5563">Caption · 12/16 · Medium</span></div>
+      <p style="margin: 8px 0 0; font-size: 13px; line-height: 20px; color: #4B5563">Every amount uses tabular figures, so columns of rupees line up.</p>
+    </section>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px">
+    <section aria-label="Components" style="background: #FFFFFF; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: #4B5563">COMPONENTS</h2>
+      <div style="display: flex; gap: 12px; align-items: center">
+        <a href="#" style="height: 48px; padding: 0 22px; border-radius: 999px; background: #4F46E5; color: #FFFFFF; display: flex; align-items: center; font-size: 15px; font-weight: 600; text-decoration: none">Settle up</a>
+        <a href="#" style="height: 48px; padding: 0 20px; border-radius: 999px; background: #FFFFFF; border: 1px solid #D1D5DB; color: #111827; display: flex; align-items: center; font-size: 15px; font-weight: 600; text-decoration: none">Paid in cash</a>
+        <a href="#" style="height: 48px; padding: 0 8px; display: flex; align-items: center; font-size: 15px; font-weight: 600; text-decoration: none">Remind</a>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #4F46E5; border-radius: 999px; background: #E0E7FF; color: #3730A3; font-family: inherit; font-size: 13px; font-weight: 600">Food</button>
+        <button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #E5E7EB; border-radius: 999px; background: #FFFFFF; color: #111827; font-family: inherit; font-size: 13px; font-weight: 500">Travel</button>
+        <button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #E5E7EB; border-radius: 999px; background: #FFFFFF; color: #111827; font-family: inherit; font-size: 13px; font-weight: 500">Rent</button>
+      </div>
+      <div role="group" aria-label="Split type example" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #E8EAF2; border-radius: 999px; padding: 4px; max-width: 360px">
+        <button type="button" aria-pressed="true" style="height: 40px; border: 0; border-radius: 999px; background: #FFFFFF; color: #111827; font-family: inherit; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(17, 24, 39, 0.12)">Equal</button>
+        <button type="button" aria-pressed="false" style="height: 40px; border: 0; border-radius: 999px; background: transparent; color: #4B5563; font-family: inherit; font-size: 14px; font-weight: 500">Exact</button>
+        <button type="button" aria-pressed="false" style="height: 40px; border: 0; border-radius: 999px; background: transparent; color: #4B5563; font-family: inherit; font-size: 14px; font-weight: 500">Percent</button>
+      </div>
+      <div class="num" style="display: flex; gap: 24px; align-items: center; font-size: 15px; font-weight: 700">
+        <span style="color: #C2410C">you owe ₹400</span>
+        <span style="color: #166534">you lent ₹1,800</span>
+        <span style="display: flex; align-items: center; gap: 6px; color: #4B5563; font-size: 13px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>settled up</span>
+      </div>
+      <div style="display: flex; gap: 20px; align-items: center">
+        <span style="display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-size: 11.5px; font-weight: 600"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>Waiting to sync</span>
+        <span style="display: flex; align-items: center" aria-label="Avatar stack example">
+          <span style="width: 30px; height: 30px; border-radius: 999px; background: #E5E7EB; color: #374151; border: 2px solid #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">J</span>
+          <span style="width: 30px; height: 30px; border-radius: 999px; background: #E0E7FF; color: #3730A3; border: 2px solid #FFFFFF; margin-left: -8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">R</span>
+          <span style="width: 30px; height: 30px; border-radius: 999px; background: #FCE7F3; color: #9D174D; border: 2px solid #FFFFFF; margin-left: -8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">P</span>
+          <span style="width: 30px; height: 30px; border-radius: 999px; background: #FEF3C7; color: #92400E; border: 2px solid #FFFFFF; margin-left: -8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">A</span>
+        </span>
+      </div>
+      <div style="border-top: 1px solid #EEF0F4; padding-top: 14px; display: flex; gap: 32px; font-size: 13px; color: #4B5563">
+        <div><div style="font-weight: 600; color: #111827; margin-bottom: 4px">Spacing</div>4 · 8 · 12 · 16 · 20 · 24 · 32</div>
+        <div><div style="font-weight: 600; color: #111827; margin-bottom: 4px">Corners</div>12 inputs, tiles · 18–20 cards · 999 buttons, chips, tabs</div>
+      </div>
+      <div style="font-size: 13px; color: #4B5563"><span style="font-weight: 600; color: #111827">Touch targets:</span> 44 px or more. <span style="font-weight: 600; color: #111827">Icons:</span> 2 px rounded strokes.</div>
+    </section>
+
+    <section aria-label="Motion" style="background: #FFFFFF; border-radius: 20px; padding: 24px">
+      <h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: #4B5563">MOTION</h2>
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px; line-height: 18px">
+        <thead>
+          <tr style="text-align: left; color: #4B5563">
+            <th scope="col" style="padding: 0 8px 8px 0; font-weight: 600; border-bottom: 1px solid #E5E7EB">Where</th>
+            <th scope="col" style="padding: 0 8px 8px 0; font-weight: 600; border-bottom: 1px solid #E5E7EB">What moves</th>
+            <th scope="col" style="padding: 0 0 8px 0; font-weight: 600; border-bottom: 1px solid #E5E7EB">Timing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding: 10px 8px 10px 0; border-bottom: 1px solid #EEF0F4; font-weight: 600">Open a group</td><td style="padding: 10px 8px 10px 0; border-bottom: 1px solid #EEF0F4">Card expands into the group header (shared element)</td><td style="padding: 10px 0; border-bottom: 1px solid #EEF0F4; color: #4B5563">300 ms</td></tr>
+          <tr><td style="padding: 10px 8px 10px 0; border-bottom: 1px solid #EEF0F4; font-weight: 600">Add an expense</td><td style="padding: 10px 8px 10px 0; border-bottom: 1px solid #EEF0F4">New row slides in; balance counts to its new value</td><td style="padding: 10px 0; border-bottom: 1px solid #EEF0F4; color: #4B5563">250 ms + 400 ms</td></tr>
+          <tr><td style="padding: 10px 8px 10px 0; border-bottom: 1px solid #EEF0F4; font-weight: 600">Change split type</td><td style="padding: 10px 8px 10px 0; border-bottom: 1px solid #EEF0F4">Shares re-flow with a soft spring</td><td style="padding: 10px 0; border-bottom: 1px solid #EEF0F4; color: #4B5563">spring</td></tr>
+          <tr><td style="padding: 10px 8px 10px 0; border-bottom: 1px solid #EEF0F4; font-weight: 600">Everyone settled</td><td style="padding: 10px 8px 10px 0; border-bottom: 1px solid #EEF0F4">Check-mark celebration, once</td><td style="padding: 10px 0; border-bottom: 1px solid #EEF0F4; color: #4B5563">600 ms</td></tr>
+          <tr><td style="padding: 10px 8px 10px 0; border-bottom: 1px solid #EEF0F4; font-weight: 600">Synced</td><td style="padding: 10px 8px 10px 0; border-bottom: 1px solid #EEF0F4">"Waiting to sync" badge fades out</td><td style="padding: 10px 0; border-bottom: 1px solid #EEF0F4; color: #4B5563">150 ms</td></tr>
+          <tr><td style="padding: 10px 8px 10px 0; border-bottom: 1px solid #EEF0F4; font-weight: 600">Tap a button</td><td style="padding: 10px 8px 10px 0; border-bottom: 1px solid #EEF0F4">Presses to 98% scale, light haptic on save</td><td style="padding: 10px 0; border-bottom: 1px solid #EEF0F4; color: #4B5563">100 ms</td></tr>
+          <tr><td style="padding: 10px 8px 10px 0; font-weight: 600">AI answer</td><td style="padding: 10px 8px 10px 0">Text streams in; result cards fade up</td><td style="padding: 10px 0; color: #4B5563">200 ms each</td></tr>
+        </tbody>
+      </table>
+      <p style="margin: 14px 0 0; font-size: 13px; line-height: 20px; color: #4B5563">Rules: motion explains a change, never decorates; nothing blocks input; the system "Remove animations" setting turns it all off.</p>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

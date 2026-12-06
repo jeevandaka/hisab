@@ -1,0 +1,31 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Kotlin
+.kotlin/
+
+# Settings for your own machine only (SDK path, your own server address)
+local.properties
+
+# Android Studio and IntelliJ
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys and secrets: these never go into git
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

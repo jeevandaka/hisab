@@ -1,0 +1,34 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-12-03T13:25:00Z"},
+  "title": "Hisaab — Key Screens and Design System",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 390, "h": 844, "title": "1 · Welcome", "is_interactive": true},
+    "Groups.dc.html": {"x": 470, "y": 0, "w": 390, "h": 844, "title": "2 · Groups (home)", "is_interactive": true},
+    "GroupDetail.dc.html": {"x": 940, "y": 0, "w": 390, "h": 844, "title": "3 · Group detail", "is_interactive": true},
+    "AddExpense.dc.html": {"x": 1410, "y": 0, "w": 390, "h": 844, "title": "4 · Add expense", "is_interactive": true},
+    "Balances.dc.html": {"x": 1880, "y": 0, "w": 390, "h": 844, "title": "5 · Balances", "is_interactive": true},
+    "SettleUp.dc.html": {"x": 2350, "y": 0, "w": 390, "h": 844, "title": "6 · Settle up", "is_interactive": true},
+    "GroupsDark.dc.html": {"x": 0, "y": 1224, "w": 390, "h": 844, "title": "2 · Groups (dark)"},
+    "GroupDetailDark.dc.html": {"x": 470, "y": 1224, "w": 390, "h": 844, "title": "3 · Group detail (dark)"},
+    "DesignSystem.dc.html": {"x": 940, "y": 1224, "w": 1200, "h": 1600, "title": "Design system v0.1"}
+  },
+  "order": [
+    "Main.dc.html",
+    "Groups.dc.html",
+    "GroupDetail.dc.html",
+    "AddExpense.dc.html",
+    "Balances.dc.html",
+    "SettleUp.dc.html",
+    "GroupsDark.dc.html",
+    "GroupDetailDark.dc.html",
+    "DesignSystem.dc.html"
+  ],
+  "notes": {
+    "row1": {"x": 0, "y": -300, "text": "Key screens · light", "kind": "title1", "maxW": 2740},
+    "row2": {"x": 0, "y": 924, "text": "Dark mode and design system", "kind": "title1", "maxW": 2140}
+  },
+  "designSystems": []
+}

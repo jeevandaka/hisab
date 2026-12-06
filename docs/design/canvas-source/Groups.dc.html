@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hisaab · Groups</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#4338CA}a:hover{color:#3730A3}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F5F6FA; font-family: Inter, system-ui, sans-serif; color: #111827">
+  <div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <header style="display: flex; align-items: center; justify-content: space-between; height: 44px">
+      <h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Hisaab</h1>
+      <div style="display: flex; align-items: center; gap: 8px">
+        <button type="button" aria-label="Notifications" style="width: 44px; height: 44px; border-radius: 999px; border: 0; background: #FFFFFF; color: #111827; display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+        </button>
+        <a href="#" aria-label="Your account" style="width: 44px; height: 44px; border-radius: 999px; background: #E5E7EB; color: #374151; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">J</a>
+      </div>
+    </header>
+
+    <section aria-label="Overall balance" style="background: #312E81; border-radius: 20px; padding: 20px; color: #FFFFFF">
+      <div style="font-size: 13px; font-weight: 500; color: #C7D2FE">Overall, you're owed</div>
+      <div class="num" style="font-size: 40px; line-height: 48px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px">₹1,450</div>
+      <div style="display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap">
+        <span class="num" style="background: rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 500">You owe ₹900</span>
+        <span class="num" style="background: rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 500">You're owed ₹2,350</span>
+      </div>
+    </section>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 600">Your groups</h2>
+      <a href="#" style="font-size: 14px; font-weight: 600; text-decoration: none; padding: 10px 0">+ New group</a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <a href="GroupDetail.dc.html" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 20px; padding: 16px; text-decoration: none; color: #111827">
+        <span style="width: 48px; height: 48px; border-radius: 14px; background: #E0E7FF; color: #3730A3; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M4 12h16"></path></svg>
+        </span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 16px; font-weight: 600">Goa Trip</span>
+          <span style="font-size: 13px; color: #4B5563">4 members · 14–15 Nov</span>
+        </span>
+        <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
+          <span style="font-size: 12px; color: #4B5563">you owe</span>
+          <span class="num" style="font-size: 16px; font-weight: 700; color: #C2410C">₹900</span>
+        </span>
+      </a>
+
+      <a href="#" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 20px; padding: 16px; text-decoration: none; color: #111827">
+        <span style="width: 48px; height: 48px; border-radius: 14px; background: #FEF3C7; color: #92400E; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"></path></svg>
+        </span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 16px; font-weight: 600">Flat 302</span>
+          <span style="font-size: 13px; color: #4B5563">3 members · rent and bills</span>
+        </span>
+        <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
+          <span style="font-size: 12px; color: #4B5563">you're owed</span>
+          <span class="num" style="font-size: 16px; font-weight: 700; color: #166534">₹2,350</span>
+        </span>
+      </a>
+
+      <a href="#" style="display: flex; align-items: center; gap: 14px; background: #FFFFFF; border-radius: 20px; padding: 16px; text-decoration: none; color: #111827">
+        <span style="width: 48px; height: 48px; border-radius: 14px; background: #F3F4F6; color: #374151; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M4.5 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2.2 0-3.5 2.4-3.5 5.5S14.8 13 17 13"></path></svg>
+        </span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 16px; font-weight: 600">Office lunch</span>
+          <span style="font-size: 13px; color: #4B5563">6 members · weekdays</span>
+        </span>
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #4B5563">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          settled up
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <a href="AddExpense.dc.html" style="position: absolute; right: 20px; bottom: 100px; height: 56px; padding: 0 22px 0 18px; border-radius: 999px; background: #4F46E5; color: #FFFFFF; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+    Add expense
+  </a>
+
+  <nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 80px; background: #FFFFFF; border-top: 1px solid #E5E7EB; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 8px 14px">
+    <a href="Groups.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #3730A3; font-size: 12px; font-weight: 600">
+      <span style="width: 56px; height: 32px; border-radius: 999px; background: #E0E7FF; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"></path></svg>
+      </span>
+      Groups
+    </a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #4B5563; font-size: 12px; font-weight: 500">
+      <span style="width: 56px; height: 32px; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg>
+      </span>
+      Activity
+    </a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #4B5563; font-size: 12px; font-weight: 500">
+      <span style="width: 56px; height: 32px; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z"></path></svg>
+      </span>
+      Ask
+    </a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #4B5563; font-size: 12px; font-weight: 500">
+      <span style="width: 56px; height: 32px; display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3.5"></circle><path d="M5.5 19a7 7 0 0 1 13 0"></path><circle cx="12" cy="12" r="9.5"></circle></svg>
+      </span>
+      Account
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

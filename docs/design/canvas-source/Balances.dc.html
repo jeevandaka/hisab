@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hisaab · Goa Trip balances</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#4338CA}a:hover{color:#3730A3}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F5F6FA; font-family: Inter, system-ui, sans-serif; color: #111827">
+  <div style="display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; padding: 12px 12px 0">
+    <a href="GroupDetail.dc.html" aria-label="Back to group" style="width: 44px; height: 44px; border-radius: 999px; color: #111827; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <h1 style="margin: 0; text-align: center; font-size: 17px; font-weight: 600">Goa Trip</h1>
+    <button type="button" aria-label="Group settings" style="justify-self: end; width: 44px; height: 44px; border-radius: 999px; border: 0; background: transparent; color: #111827; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="19" r="1.8"></circle></svg>
+    </button>
+  </div>
+
+  <div style="padding: 12px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <div role="tablist" aria-label="Group views" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #E8EAF2; border-radius: 999px; padding: 4px">
+      <a href="GroupDetail.dc.html" role="tab" aria-selected="false" style="height: 40px; border-radius: 999px; color: #4B5563; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; text-decoration: none">Expenses</a>
+      <a href="Balances.dc.html" role="tab" aria-selected="true" style="height: 40px; border-radius: 999px; background: #FFFFFF; color: #111827; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 1px 2px rgba(17, 24, 39, 0.10)">Balances</a>
+    </div>
+
+    <section aria-label="Who owes whom" style="background: #FFFFFF; border-radius: 20px; padding: 16px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600">Who owes whom</h2>
+        <span class="num" style="font-size: 13px; color: #4B5563">Total spent ₹13,200</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 14px">
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="width: 32px; height: 32px; border-radius: 999px; background: #E0E7FF; color: #3730A3; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">R</span>
+            <span style="flex: 1; font-size: 15px; font-weight: 500">Rahul</span>
+            <span class="num" style="font-size: 14px; font-weight: 600; color: #166534">gets back ₹4,700</span>
+          </div>
+          <div aria-hidden="true" style="position: relative; height: 10px; margin-top: 8px; border-radius: 999px; background: #F3F4F6">
+            <div style="position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #9CA3AF"></div>
+            <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 50%; border-radius: 0 999px 999px 0; background: #16A34A"></div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="width: 32px; height: 32px; border-radius: 999px; background: #E5E7EB; color: #374151; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">J</span>
+            <span style="flex: 1; font-size: 15px; font-weight: 500">You</span>
+            <span class="num" style="font-size: 14px; font-weight: 600; color: #C2410C">owes ₹900</span>
+          </div>
+          <div aria-hidden="true" style="position: relative; height: 10px; margin-top: 8px; border-radius: 999px; background: #F3F4F6">
+            <div style="position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #9CA3AF"></div>
+            <div style="position: absolute; right: 50%; top: 0; bottom: 0; width: 9.6%; border-radius: 999px 0 0 999px; background: #EA580C"></div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="width: 32px; height: 32px; border-radius: 999px; background: #FEF3C7; color: #92400E; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">A</span>
+            <span style="flex: 1; font-size: 15px; font-weight: 500">Aman</span>
+            <span class="num" style="font-size: 14px; font-weight: 600; color: #C2410C">owes ₹1,700</span>
+          </div>
+          <div aria-hidden="true" style="position: relative; height: 10px; margin-top: 8px; border-radius: 999px; background: #F3F4F6">
+            <div style="position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #9CA3AF"></div>
+            <div style="position: absolute; right: 50%; top: 0; bottom: 0; width: 18.1%; border-radius: 999px 0 0 999px; background: #EA580C"></div>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="width: 32px; height: 32px; border-radius: 999px; background: #FCE7F3; color: #9D174D; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">P</span>
+            <span style="flex: 1; font-size: 15px; font-weight: 500">Priya</span>
+            <span class="num" style="font-size: 14px; font-weight: 600; color: #C2410C">owes ₹2,100</span>
+          </div>
+          <div aria-hidden="true" style="position: relative; height: 10px; margin-top: 8px; border-radius: 999px; background: #F3F4F6">
+            <div style="position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #9CA3AF"></div>
+            <div style="position: absolute; right: 50%; top: 0; bottom: 0; width: 22.3%; border-radius: 999px 0 0 999px; background: #EA580C"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="num" style="margin: 0; font-size: 13px; line-height: 20px; color: #4B5563">Balances always add up to zero: the ₹4,700 owed to Rahul equals the ₹900 + ₹1,700 + ₹2,100 the others owe.</p>
+
+    <div style="margin-top: 8px">
+      <a href="SettleUp.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 999px; background: #4F46E5; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">Settle up</a>
+      <div style="text-align: center; font-size: 13px; color: #4B5563; margin-top: 8px">3 payments clear the whole trip</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
