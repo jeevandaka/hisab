@@ -26,11 +26,21 @@ Taken from the design system board (`screens/09-design-system.png`). Week 1 turn
 | Ink | `#F3F4F6` |
 | Muted | `#A1A7B8` |
 | Accent text | `#A5B4FC` |
-| Owed | `#4ADE80` |
-| Owe | `#FB923C` |
+| Owed (text · fill) | `#4ADE80` · `#15301F` |
+| Owe (text · fill) | `#FB923C` · `#3A2414` |
+| Pending (text · fill) | `#FCD34D` · `#3B2F14` |
 | Primary | `#4F46E5` |
 
-Dark mode keeps the same roles and never inverts meaning. Pending in dark isn't defined yet: pick it in Week 1 and add it here.
+Dark mode keeps the same roles and never inverts meaning. The dark pending colours come from the dark canvas; the owed and owe fills were added in Week 1, and every pair is checked by `ContrastTest`.
+
+## Money bars (balance charts)
+
+| Role | Light | Dark |
+| --- | --- | --- |
+| Owed bar | `#16A34A` (from the Balances canvas) | `#22C55E` |
+| Owe bar | `#EA580C` (from the Balances canvas) | `#F97316` |
+
+Bars need 3:1 against their track. `ContrastTest` checks them; the light owed bar is expected to need a darker green (`#15803D`), proposed in the PR that adds the test.
 
 ## Type · Inter
 
@@ -49,8 +59,8 @@ Every amount uses tabular figures (in Compose: `fontFeatureSettings = "tnum"`), 
 
 - Spacing scale (dp): 4 · 8 · 12 · 16 · 20 · 24 · 32
 - Corners: 12 dp for inputs and tiles · 18–20 dp for cards · fully round for buttons, chips and tabs
-- Touch targets: **48 dp minimum.** The board says 44; the spec and Material say 48, so use 48.
-- Icons: the canvas uses 2 px rounded strokes as stand-ins; the spec says Material Symbols Rounded. Decide in Week 1.
+- Touch targets: **48 dp minimum** (settled in Week 1). The board says 44; the spec and Material say 48. A component may look smaller, but its touch area is padded to 48 × 48 dp.
+- Icons: **Material Symbols Rounded**, weight 400, 24 dp (settled in Week 1), downloaded as XML only for the icons we use and reached through one `AppIcons` object. The canvas's 2 px stroke icons were stand-ins.
 
 ## Motion
 
@@ -68,5 +78,6 @@ Rules: motion explains a change and never decorates; nothing blocks input; the s
 
 ## Notes for the Compose theme
 
-- Money colours are fixed and live outside Material's colour scheme. Dynamic colour stays off for them, so owe and owed look the same on every phone.
+- Money colours are fixed and live outside Material's colour scheme. Dynamic colour is off for the whole app, so owe and owed look the same on every phone.
+- Material's `primary` is used for coloured text (text buttons, links, the cursor), so it is `#4338CA` in light and `#A5B4FC` in dark, where `#4F46E5` would be too faint. Filled buttons use the accent `#4F46E5` in both modes.
 - Material 3 is the base; the theme replaces its default colours, type and shapes with these.

@@ -2,7 +2,7 @@
 
 Hisaab is an Android app (Kotlin + Jetpack Compose) with a Spring Boot backend and AI features. It splits group expenses, keeps exact balances and suggests the fewest payments to settle up. It is Jeevan's portfolio project for Android roles, so it is built production-grade, and he must be able to explain every part in an interview.
 
-The product name "Hisaab" is still an open decision (see below). The Claude Code project is called "hisab".
+"Hisaab" is a working product name and may change before launch. The code uses the permanent codename `hisab` (repo, app ID, packages), and the product name is typed only in `android/gradle.properties`. See `docs/adr/0001-codename-and-brand.md` and `docs/brand.md`.
 
 ## How we work (read this first)
 
@@ -23,11 +23,11 @@ The product name "Hisaab" is still an open decision (see below). The Claude Code
 - **He practises LLD separately.** In week docs, show how a design was reached (use cases → classes → relationships → rules), not only the final diagram.
 - **Be honest about gaps.** If something is uncertain, version-dependent or a guess, say so and check current docs.
 
-## Status (4 Dec 2026)
+## Status (6 Dec 2026)
 
 - Stage 0 (product and design) is done: Build Plan, Product Spec and key UI designs.
-- **Next: Week 1 — Foundations I**: repo, Android skeleton with `dev` / `staging` / `prod` flavors, design system in Compose, CI. Planned start: Mon 7 Dec 2026.
-- No code and no GitHub repo exist yet. Creating the repo is part of Week 1.
+- **Now: Week 1 — Setting up the project** (`docs/weeks/week-01.md`): the repo, the Android skeleton with `dev` / `staging` / `prod` flavors, the design system in Compose, and CI. Started Sun 6 Dec 2026.
+- The code arrives in small PRs, in the order of Part 2 of the week doc.
 
 ## Where things are
 
@@ -38,9 +38,11 @@ The product name "Hisaab" is still an open decision (see below). The Claude Code
 | `docs/design/` | Screen images (`screens/`), design tokens (`tokens.md`), canvas source |
 | `docs/HANDOFF.md` | How the plan was made: decisions and why, open items, links to the originals |
 | `docs/weeks/` | One doc per week, created when that week starts |
+| `docs/brand.md` | Where the product name lives, and what a rename touches |
 | `docs/api/openapi.yaml` | API contract (from Week 3) |
 | `docs/adr/` | One-page decision records |
 | `docs/learning-log.md` | Jeevan's explain-back answers |
+| `android/` | The Android app: `:app`, `:core:*`, and `build-logic` for the convention plugins |
 
 The plan, spec and designs were made in claude.ai. **The files in this repo are the source of truth from now on**: when a decision changes, update the doc in the same PR.
 
@@ -60,7 +62,7 @@ The plan, spec and designs were made in claude.ai. **The files in this repo are 
 ## Architecture in one screen
 
 - **Repo:** one monorepo — `android/` (multi-module Gradle), `backend/` (its own Gradle build), `docs/`, `.github/workflows/` (`android.yml`, `backend.yml`, `release.yml`).
-- **Android:** MVVM with one-way data flow. UI (Compose + a ViewModel exposing one `UiState` `StateFlow`) → domain (pure Kotlin: `Money`, use cases, repository interfaces) ← data (Room, Retrofit, DataStore, `SyncWorker`). Dependencies point inward. Hilt for DI. Modules: `:app`, `:core:*`, `:feature:*`, `:build-logic` (see the modules table in the Build Plan).
+- **Android:** MVVM with one-way data flow. UI (Compose + a ViewModel exposing one `UiState` `StateFlow`) → domain (pure Kotlin: `Money`, use cases, repository interfaces) ← data (Room, Retrofit, DataStore, `SyncWorker`). Dependencies point inward. Hilt for DI. Modules: `:app`, `:core:*`, `:feature:*`, plus `build-logic` (an included build with the convention plugins). See the modules table in the Build Plan.
 - **Environments:** flavors `dev` (debug, `.dev` app ID, local backend), `staging` (testers), `prod` (Play Store); backend profiles `local`, `staging`, `prod`.
 - **Backend:** Java 21+, Spring Boot 4.x, packages by feature (`auth`, `group`, `expense`, `ledger`, `settlement`, `sync`, `ai`, …): controller → service → domain → repository → PostgreSQL (Flyway). Redis for rate limits. Testcontainers in tests.
 - **AI (from Week 15):** Spring AI 2.x; Ollama locally, a hosted model in staging and prod; Gemini Nano on the phone where available; pgvector for search.
@@ -73,15 +75,8 @@ Indigo accent `#4F46E5`; Inter with tabular figures for amounts; money colours t
 
 ## Open decisions (ask, don't assume)
 
-1. Keep the name "Hisaab"? Keep the indigo accent?
-2. Are the weekly gates OK as written?
-3. Start Week 1 on Mon 7 Dec 2026?
+1. The final product name, before the Week 13 store listing. Until then it is "Hisaab", typed once (see `docs/brand.md`).
+2. The indigo accent: kept for now. It lives in one file (`BrandPalette`) either way.
+3. Are the weekly gates OK as written?
 
-Settle in the Week 1 doc: the repo name (`hisab` or `hisaab`), the app ID (`com.<you>.hisaab`), and the small mismatches listed in `docs/HANDOFF.md`.
-
-## Ask Jeevan before you
-
-- start a new week, or write code that belongs to a later week
-- merge, force-push, rewrite history, or change CI or branch protection
-- change the API contract, the money rules or the ledger design
-- add a big dependency or a cloud service that costs money
+Settled in Week 1 (see `docs/weeks/week-01.md`): the codename `hisab` for the repo, app ID and packages, and the five mismatches listed in `docs/HANDOFF.md`.
