@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Slate: the Dev app's icon background, so you can tell the three apps apart. -->
+    <color name="launcher_background">#475569</color>
+</resources>

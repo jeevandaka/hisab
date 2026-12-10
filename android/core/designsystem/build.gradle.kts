@@ -5,6 +5,16 @@ plugins {
 
 android {
     namespace = "com.jeevandaka.hisab.core.designsystem"
+
+    buildFeatures {
+        resValues = true // the brand_name text, made from brand.name
+    }
+
+    defaultConfig {
+        // The product name for text inside the app, such as BrandMark. Typed once in
+        // gradle.properties (see docs/brand.md).
+        resValue("string", "brand_name", providers.gradleProperty("brand.name").get())
+    }
 }
 
 dependencies {
