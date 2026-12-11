@@ -17,6 +17,10 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             extensions.configure<ApplicationExtension> {
                 configureAndroidCommon()
                 defaultConfig.targetSdk = AndroidSdk.TARGET
+                // Lint on the app also checks the library modules it uses, so one CI task
+                // (lintDevDebug) covers the whole app.
+                lint.checkDependencies = true
+                lint.abortOnError = true
             }
         }
     }

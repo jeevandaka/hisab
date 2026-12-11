@@ -26,6 +26,8 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
                     "testImplementation"(platform(bom))
                     "implementation"(libs.library("androidx-compose-ui-tooling-preview"))
                     "debugImplementation"(libs.library("androidx-compose-ui-tooling"))
+                    // Lint rules that catch common Compose mistakes.
+                    "lintChecks"(libs.library("compose-lint-checks"))
                 }
             }
         }
