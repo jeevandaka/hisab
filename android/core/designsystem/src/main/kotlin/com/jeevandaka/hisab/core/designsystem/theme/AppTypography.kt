@@ -46,7 +46,7 @@ data class AppTypography(
     val heading: TextStyle,
     /** 15/22 Regular: most text, such as "Dinner at the shack". */
     val body: TextStyle,
-    /** 13/18 Medium: labels and buttons, such as "Paid by you". */
+    /** 13/18 Medium: labels and chips, such as "Paid by you". */
     val label: TextStyle,
     /** 12/16 Medium: the smallest text, such as "you owe" under an amount. */
     val caption: TextStyle,

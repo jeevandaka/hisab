@@ -46,6 +46,17 @@ class ContrastTest {
         assertReadable(materialChecks(DarkAppColors))
     }
 
+    @Test
+    fun `avatar initials are readable`() {
+        assertReadable(avatarChecks("light", LightAppColors) + avatarChecks("dark", DarkAppColors))
+    }
+
+    @Test
+    fun `light and dark have the same number of avatar colours`() {
+        // A person's colour is picked by its position in the list, so the lists must line up.
+        assertEquals(LightAppColors.avatars.size, DarkAppColors.avatars.size)
+    }
+
     private data class Check(
         val name: String,
         val foreground: Color,
@@ -115,6 +126,11 @@ class ContrastTest {
             Check("outline on surface", s.outline, s.surface, NON_TEXT)
         )
     }
+
+    private fun avatarChecks(mode: String, colors: AppColors): List<Check> =
+        colors.avatars.mapIndexed { index, avatar ->
+            Check("$mode avatar $index: initial on its fill", avatar.text, avatar.fill, TEXT)
+        }
 
     private fun assertReadable(checks: List<Check>) {
         val failures = checks.mapNotNull { check ->

@@ -47,6 +47,11 @@ data class AppColors(
     val outline: Color,
     /** Thin lines between rows. */
     val divider: Color,
+    /**
+     * The colours that tell people apart in avatars. Each person gets one by their ID, so it's
+     * the same on every screen. See [AvatarColors].
+     */
+    val avatars: List<AvatarColors>,
     /** True for the dark set. */
     val isDark: Boolean
 )
@@ -70,6 +75,7 @@ internal val LightAppColors = AppColors(
     thumb = Color(0xFFFFFFFF),
     outline = Color(0xFFE5E7EB),
     divider = Color(0xFFEEF0F4),
+    avatars = LightAvatarColors,
     isDark = false
 )
 
@@ -92,5 +98,6 @@ internal val DarkAppColors = AppColors(
     thumb = Color(0xFF2B3045),
     outline = Color(0xFF262B40),
     divider = Color(0xFF262B40),
+    avatars = DarkAvatarColors,
     isDark = true
 )
