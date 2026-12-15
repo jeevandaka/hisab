@@ -4,30 +4,30 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import com.jeevandaka.hisab.buildinfo.BuildInfo
+import com.jeevandaka.hisab.buildinfo.BuildInfoScreen
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 /**
- * A placeholder screen, so the skeleton has something to open. Step 5 gives the app
- * its real start-up (Hilt and build info), and step 9 replaces this with the catalog.
+ * The app's only screen for now. `@AndroidEntryPoint` lets Hilt hand it objects:
+ * here, the [BuildInfo] for the build you opened. Step 9 swaps the screen for the catalog.
  */
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    // Filled in by Hilt inside super.onCreate(), so it's ready before setContent runs.
+    @Inject
+    lateinit var buildInfo: BuildInfo
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Draw behind the status and navigation bars. The screen keeps its text clear of them.
         enableEdgeToEdge()
         setContent {
             MaterialTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Text(text = stringResource(R.string.skeleton_message))
-                    }
-                }
+                BuildInfoScreen(buildInfo = buildInfo)
             }
         }
     }

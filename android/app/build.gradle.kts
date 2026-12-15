@@ -3,6 +3,7 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.hisab.android.application)
     alias(libs.plugins.hisab.android.compose)
+    alias(libs.plugins.hisab.android.hilt)
 }
 
 // The product name, typed once in gradle.properties (see docs/brand.md).

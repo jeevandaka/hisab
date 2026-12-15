@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="skeleton_message">The Android skeleton builds.</string>
+    <!-- Labels on the build info screen. The app's name comes from app_name, made by Gradle. -->
+    <string name="build_info_version">Version</string>
+    <string name="build_info_variant">Flavor and build type</string>
+    <string name="build_info_application_id">Application ID</string>
+    <string name="build_info_server">Server address</string>
 </resources>
