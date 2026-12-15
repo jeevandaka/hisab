@@ -18,9 +18,9 @@ data class Spacing(
     val sm: Dp = 12.dp,
     /** 16 dp: the standard gap, and the padding inside cards. */
     val md: Dp = 16.dp,
-    /** 20 dp: between groups of items. */
+    /** 20 dp: between groups of items, and the side margins of a screen. */
     val lg: Dp = 20.dp,
-    /** 24 dp: the side margins of a screen. */
+    /** 24 dp: wider margins, such as the sides of the Welcome screen. */
     val xl: Dp = 24.dp,
     /** 32 dp: between sections. */
     val xxl: Dp = 32.dp

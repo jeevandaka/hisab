@@ -10,9 +10,10 @@ import kotlin.math.pow
  * (the same colour, invisible) to 21.0 (black on white). Normal text needs at least 4.5,
  * and large text or the parts of a chart need at least 3.0.
  *
- * The order of the two colours doesn't matter. Both must be opaque.
+ * The order of the two colours doesn't matter. Both must be opaque. `ContrastTest` checks every
+ * pair with it, and the catalog shows the ratios on screen.
  */
-internal fun contrastRatio(foreground: Color, background: Color): Double {
+fun contrastRatio(foreground: Color, background: Color): Double {
     val a = relativeLuminance(foreground)
     val b = relativeLuminance(background)
     return (max(a, b) + 0.05) / (min(a, b) + 0.05)
