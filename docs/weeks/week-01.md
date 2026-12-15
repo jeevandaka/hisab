@@ -382,7 +382,7 @@ In **Jetpack Compose**, the theme shares its tokens with every composable below 
 - **Enough contrast** between text and its background: at least 4.5:1, or 3:1 for large text. The ratio runs from 1:1 (same colour, invisible) to 21:1 (black on white). This rule comes from **WCAG**, the common accessibility standard.
 - **Never colour alone.** Always add words or an icon.
 - Respect the phone's **font size** setting (text sizes in `sp`) and its **"Remove animations"** setting.
-- Give TalkBack good descriptions: "13,200 rupees", not "rupee sign one three comma two zero zero".
+- Give TalkBack good descriptions: "13200 rupees", not "rupee sign one three comma two zero zero". (Plain digits on purpose: every voice reads them right, while some read "1,00,000" digit by digit.)
 
 **Choices and trade-offs.**
 
@@ -610,7 +610,7 @@ Each one gets a preview in light and dark.
 | `SecondaryButton` | Light pill with a thin outline, such as "Paid in cash" | Same as above | |
 | `TertiaryButton` | Accent-coloured text with no box, such as "Remind" or "+ New group" | Same as above | |
 | `SurfaceCard` | A flat card with 20 dp corners | `SurfaceCard(modifier, onClick = null, content)` | |
-| `AmountText` | ₹ with Indian grouping (₹1,00,000) and tabular figures | `AmountText(paise: Long, style, color)` | TalkBack says "13,200 rupees" |
+| `AmountText` | ₹ with Indian grouping (₹1,00,000) and tabular figures | `AmountText(paise: Long, style, color)` | TalkBack says "13200 rupees" |
 | `BalanceLabel` | "you owe ₹400", "you're owed ₹2,350", "✓ settled up" | `BalanceLabel(paise: Long, layout)`, where layout is Inline or Stacked | Always words plus colour, and it picks both itself |
 | `ChoiceChip` | A 36 dp pill. When selected: tinted fill and accent border | `ChoiceChip(label, selected, onClick, leadingIcon)` | 48 dp touch area |
 | `SegmentedControl` | A pill-shaped track with a sliding thumb | `SegmentedControl(options, selectedIndex, onSelect)` | For Equal/Exact/Percent and Expenses/Balances. TalkBack says "Equal, selected, 1 of 3" |
@@ -926,11 +926,11 @@ sequenceDiagram
 
 | Test | What it checks | Kind of test |
 | --- | --- | --- |
-| `InrFormatterTest` | Money turns into the right text: ₹0, ₹0.05, ₹100, ₹1,000, ₹1,00,000, ₹12,34,567.89 and −₹900. The smallest possible `Long` doesn't produce nonsense (its positive version doesn't fit in a `Long`, a classic trap). TalkBack text such as "1,200 rupees" and "333 rupees 34 paise" | **Unit test**: small and fast, runs on the laptop's Java with no phone |
+| `InrFormatterTest` | Money turns into the right text: ₹0, ₹0.05, ₹100, ₹1,000, ₹1,00,000, ₹12,34,567.89 and −₹900. The smallest possible `Long` doesn't produce nonsense (its positive version doesn't fit in a `Long`, a classic trap). TalkBack text such as "1200 rupees" and "333 rupees 34 paise" | **Unit test**: small and fast, runs on the laptop's Java with no phone |
 | `BalanceStatusTest` | +1 paisa means "you're owed", −1 means "you owe", 0 means "settled" | Unit test |
 | `ContrastTest` | Every text colour is readable on its background, in light and dark: 4.5:1, or 3:1 for big text and money bars. It will flag one pair on day one: the light "owed" bar `#16A34A` on its grey track is 2.99:1, so I'll propose `#15803D` | Unit test |
 | `TouchTargetTest` | Everything clickable is at least 48 × 48 dp to touch | Compose test on the laptop, using **Robolectric** (runs Android code without a phone) |
-| `AmountTextSemanticsTest` | TalkBack says "13,200 rupees", not "rupee sign 13 comma 200" | Compose test on the laptop |
+| `AmountTextSemanticsTest` | TalkBack says "13200 rupees", not "rupee sign 13 comma 200" | Compose test on the laptop |
 | Android Lint, with the Compose lint rules | Common Compose mistakes, such as a missing `modifier` parameter or parameters in the wrong order | Code check in CI |
 | Brand guard | "Hisaab" is typed only in `gradle.properties` | CI |
 | R8 build | The shrunk Prod app still builds | CI |
