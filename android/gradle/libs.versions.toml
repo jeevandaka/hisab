@@ -16,6 +16,7 @@ spotless = "8.12.0"
 ktlint = "1.8.0"
 composeLintChecks = "1.6.1"
 androidxActivity = "1.13.0"
+junit = "4.13.2"
 
 [libraries]
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "androidxActivity" }
@@ -29,6 +30,9 @@ androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "u
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
 kotlin-metadata-jvm = { group = "org.jetbrains.kotlin", name = "kotlin-metadata-jvm", version.ref = "kotlin" }
+
+# Unit tests that run on your computer, not on a phone.
+junit = { group = "junit", name = "junit", version.ref = "junit" }
 
 # Extra Android Lint checks for common Compose mistakes, from Slack.
 compose-lint-checks = { group = "com.slack.lint.compose", name = "compose-lint-checks", version.ref = "composeLintChecks" }

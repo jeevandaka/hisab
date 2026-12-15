@@ -68,8 +68,11 @@ jobs:
       - name: Lint (with the Compose lint rules)
         run: ./gradlew lintDevDebug
 
+      # The app's tests run per flavor (testDevDebugUnitTest). Library modules have no
+      # flavors, so their tests are named testDebugUnitTest. Gradle runs a task name in every
+      # module that has it.
       - name: Unit tests
-        run: ./gradlew testDevDebugUnitTest
+        run: ./gradlew testDevDebugUnitTest testDebugUnitTest
 
       - name: Build Dev (debug) and Prod (release, shrunk by R8)
         run: ./gradlew assembleDevDebug assembleProdRelease
