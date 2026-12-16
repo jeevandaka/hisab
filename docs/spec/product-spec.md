@@ -205,7 +205,7 @@ These 15 choices are fixed before Week 1, each with the reason and the cost you 
 | App platform | Native Android (Kotlin + Compose) | Matches the Android roles you're targeting; deepest learning | No iOS; the shared Kotlin module in Week 25 keeps that door open |
 | Cross-platform frameworks | Not used (no Flutter or React Native) | Android interviews test native skills | Slower if iOS were ever needed |
 | Backend | Java + Spring Boot 4 | Keeps your Java backend option strong; very common in Indian backend jobs | Two languages to maintain (Kotlin + Java) |
-| Repo | One monorepo: `android/`, `backend/`, `docs/` | One place for issues, PRs and CI | CI needs path filters |
+| Repos | Two, changed 16 Dec 2026 ([ADR 0002](../adr/0002-separate-repos.md)): `hisab` for the Android app and every doc, `hisab-backend` for the backend | Each side can be studied on its own, one PR at a time | A change to both sides takes two PRs; the API contract keeps them in step |
 | Sign-in | Google sign-in → our own JWTs (access + refresh) | No passwords to store; teaches real token design | Users need a Google account |
 | Data on the phone | Offline-first; Room is the source of truth | Works on bad networks; a core interview topic | Sync and conflicts are harder |
 | Money | `Long` paise, never floating point | Exact maths, no rounding bugs | Format for display everywhere |
@@ -245,7 +245,7 @@ These 15 choices are fixed before Week 1, each with the reason and the cost you 
 
 ## Frontend and backend in sync: contract first
 
-For every feature we write the API contract before any code, so Android and backend can be built at the same time without guessing. The contract is one OpenAPI file in the repo listing every endpoint, request, response and error, with examples.
+For every feature we write the API contract before any code, so Android and backend can be built at the same time without guessing. The contract is one OpenAPI file listing every endpoint, request, response and error, with examples. With two repos (from Week 2), the contract is the bridge between them; the Week 3 doc decides which repo holds it.
 
 *[Diagram in the Claude Doc: Contract-first loop · one feature]*
 
@@ -253,7 +253,7 @@ If integration shows the contract was wrong, the fix starts in the contract, nev
 
 **Rules that keep the two sides in sync**
 
-- **One source of truth:** `docs/api/openapi.yaml`. It changes only through a PR, before either side's code changes.
+- **One source of truth:** one `openapi.yaml` file, in the repo that Week 3 picks now that the app and the backend live in separate repos. It changes only through a PR, before either side's code changes.
 - **Android builds against a mock:** a mock server (for example Prism) serves the contract's examples, so screens work before the backend exists. Tests use OkHttp's MockWebServer.
 - **The backend proves it matches:** springdoc publishes the live API description, and a CI check compares it with `openapi.yaml`; any difference fails the build.
 - **Every error has one shape:** Problem Details (`type`, `title`, `status`, `detail`), so the app handles errors in one place.
@@ -264,27 +264,27 @@ If integration shows the contract was wrong, the fix starts in the contract, nev
 
 ## How each week runs
 
-I write the code; you make sure you can own it. Interviews test you, not me, so every week passes three understanding gates before anything merges.
+I write most of the code; you make sure you can own it. Interviews test you, not me, so every round passes your gates before the next one starts. (Changed 16 Dec 2026 at your request: the picture first, one PR at a time, and your turn in every round. [Week 2's doc](../weeks/week-02.md), Part 0, shows it.)
 
 **The weekly loop**
 
-1. **You say "let's do week N".** I write the week doc: goal, feature spec, screens, contract changes, LLD (class and sequence diagrams), tasks, tests and five explain-back questions.
+1. **You say "let's do week N".** I write the week doc. It starts with the picture: what the week must do, as numbered functional and non-functional requirements, and the expected flows as diagrams. Then come the learning topics, the rounds, the LLD (class and sequence diagrams), the tests and five explain-back questions.
 2. **You read and question it** until the what and the why are clear. No code yet.
-3. **I write the code** in small PRs, one concern each, with a walkthrough: what each file does, why this design, which alternatives were rejected.
-4. **Gate 1 — review:** you review each PR like a teammate and leave at least three questions or comments.
-5. **Gate 2 — change it yourself:** you make one small change by hand, such as adding a field, changing a rule or fixing a bug I plant. It proves you can work in the code without me.
-6. **Gate 3 — explain back:** you answer the five questions in your own words in the learning log. A shaky answer means we revisit before merging.
-7. **Merge and demo:** CI green, running on your phone, the week's box ticked.
+3. **One round at a time.** A round is one small PR from me, with the requirements it covers, a picture of its flow and a walkthrough: what each file does, why this design, which alternatives were rejected. I open the next PR only when you say the round is done.
+4. **Gate 1 — review:** you review the PR like a teammate, with at least three questions or comments, before you merge it.
+5. **Gate 2 — your turn:** every round ends with a task: an **assignment** (real code in your own PR, which I review), a **bug hunt** (a practice PR that hides one real bug: you find the root cause and fix it with a test, and it's never merged) or a short **experiment**. It proves you can work in the code without me.
+6. **Gate 3 — explain back:** each of the week's five questions belongs to a round. You answer it in your own words in the learning log when that round is done. A shaky answer means we revisit before the next round.
+7. **Demo:** CI green in each repo, the app running on your phone (or the backend on your laptop), the week's box ticked.
 
-**Your time (about 8–10 hours a week)**
+**Your time (about 11–14 hours a week, so a week may run longer than seven days)**
 
 | Activity | Hours |
 | --- | --- |
-| Read and question the week doc | 2 |
+| Read and question the week doc | 2–2.5 |
 | Review PRs and walkthroughs | 3 |
-| Your hands-on change | 1–2 |
+| Your turns: assignments, bug hunts and experiments | 4–6 |
 | Explain-back answers and learning log | 1 |
-| Test on your phone and demo | 1 |
+| Test on your phone or laptop, and demo | 1 |
 
 **What I won't do:** merge code you haven't reviewed, skip tests to go faster, or change the contract without updating the docs.
 
@@ -297,7 +297,7 @@ Three documents come before Week 1 (the Build Plan, this spec and the key UI des
 | [Build Plan](../plan/build-plan.md) | Done | Roadmap, architecture, production setup, tech stack | Repo: `docs/plan/build-plan.md` |
 | Product Spec (this doc) | Now, Stage 0 | Scope, features, flows, screens, look and feel, decisions, stages, process | Repo: `docs/spec/product-spec.md` |
 | UI designs | Stage 0 for the key screens, then each stage | Screens in light and dark, components, motion notes | [Claude Design canvas](https://claude.ai/artifact/Fso2x14NbXwSsAJt9k4SW9) · Repo: `docs/design/` |
-| API contract | Skeleton in Stage 1, grows each stage | `openapi.yaml`: endpoints, schemas, errors, examples | Repo: `docs/api/` |
+| API contract | Skeleton in Stage 1, grows each stage | `openapi.yaml`: endpoints, schemas, errors, examples | One of the two repos, decided in Week 3 |
 | Week N doc | When you say "let's do week N" | Goal, spec, screens, contract changes, LLD, tasks, tests, explain-back questions | One doc per week |
 | ADRs | When a big decision is made | Context, decision, alternatives, consequences — one page each | Repo: `docs/adr/` |
 | Learning log | Every week | In your words: what, why, trade-off, interview answer | Repo: `docs/learning-log.md` |
@@ -309,5 +309,5 @@ The key screens are drawn. Answer the three open items below, and Stage 0 is don
 
 - [x] **UI design tool:** Claude Design canvas, chosen 3 Dec.
 - [ ] **Name and accent colour:** keep "Hisaab"? The designs use indigo: teal was too close to the green for money you get back, orange to the coral for money you owe. OK?
-- [ ] **Weekly gates:** happy with one hands-on change and five explain-back questions each week?
+- [x] **Weekly gates:** changed 16 Dec at your request: the picture first, one PR at a time, and your turn (an assignment, a bug hunt or an experiment) in every round. See "How each week runs".
 - [ ] **Start date:** Week 1 on 7 Dec 2026, or later?

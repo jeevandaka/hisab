@@ -1,6 +1,6 @@
 ## What and why
 
-<!-- One or two sentences: what this PR changes, and why now. Link the week doc step. -->
+<!-- One or two sentences: what this PR changes, and why now. Link the week doc's round. Name the requirements it covers (FR-n and NFR-n, from Part 0 of the week doc), and add a small picture of its flow where that helps. -->
 
 ## Walkthrough
 
@@ -25,3 +25,7 @@
 ## Docs updated
 
 <!-- Which docs this PR changed (week doc, tokens, ADRs, brand.md), or "none needed". -->
+
+## Your turn
+
+<!-- In Claude's PRs: the assignment, bug hunt or experiment that ends this round (Part 2 of the week doc). Delete this section in your own PRs. -->

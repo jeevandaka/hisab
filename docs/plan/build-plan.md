@@ -26,9 +26,9 @@ Yes — start on Dec 7, 2026. Not being able to draw the class diagram means nob
 
 These habits cost a few hours in Weeks 2–3. Adding them to a messy codebase later costs weeks.
 
-**The one rule (updated 3 Dec):** I write most of the code, and you must be able to explain every line before it merges. Each week passes three gates — your review, one change you make by hand, and explain-back answers. Details: [the Product Spec](../spec/product-spec.md).
+**The one rule (updated 16 Dec):** I write most of the code, and you must be able to explain every line before it merges. The code comes one PR at a time, and every round passes three gates — your review, your turn (an assignment, a bug hunt or an experiment), and an explain-back answer. Details: [the Product Spec](../spec/product-spec.md).
 
-**Timeline:** 26 weeks at 8–10 hours a week (24 build weeks + 2 buffer weeks).
+**Timeline:** 26 weeks at 8–10 hours a week (24 build weeks + 2 buffer weeks). Since 16 Dec, the round-by-round loop adds about 4 hours a week, so a week may run longer than seven days; we look at the calendar again after Week 3.
 
 - **Week 10 (Feb 2027):** a real full-stack app that your friends use
 - **Week 15 (Mar 2027):** v1.0 live on the Play Store
@@ -45,7 +45,7 @@ Before Week 1, read [the Product Spec](../spec/product-spec.md) — scope, scree
 
 ## How we'll work together
 
-Each week you ask for the week doc, read and question it, and then I write the code in small PRs with walkthroughs. Nothing merges until you pass three gates: your review, one hands-on change, and explain-back answers. The full loop, time split and rules are in [the Product Spec](../spec/product-spec.md), under "How each week runs".
+Each week you ask for the week doc, read and question it, and then I write the code one small PR at a time, each with a walkthrough. Every round passes three gates before the next one starts: your review, your turn (an assignment, a bug hunt or an experiment), and an explain-back answer. The full loop, time split and rules are in [the Product Spec](../spec/product-spec.md), under "How each week runs".
 
 ## LLD from zero: the 6-step method, worked on Hisaab
 
@@ -260,17 +260,20 @@ Later: `/ai/quick-add/parse`, `/ai/receipts/parse`, `/ai/chat` (streamed), `/sea
 5. Phones pull `GET /sync?cursor=` for changes; deleted rows come back as tombstones.
 6. The server sends an FCM data message to the other members, and their phones sync.
 
-### Repo layout (monorepo)
+### Repo layout (two repos, since Week 2)
 
 ```
-hisaab/
+hisab/                   # the Android app and every doc
 ├── android/             # Android app (multi-module Gradle build)
-├── backend/             # Spring Boot service (its own Gradle build)
-├── docs/                # ADRs, diagrams, learning log
-└── .github/workflows/   # android.yml, backend.yml, release.yml
+├── docs/                # plan, spec, designs, week docs, ADRs, learning log
+└── .github/workflows/   # android.yml, later release.yml
+
+hisab-backend/           # the Spring Boot service (its own Gradle build)
+├── src/, build.gradle.kts, compose.yaml
+└── .github/workflows/   # backend.yml, later the deploy
 ```
 
-One repo means one place for issues, PRs and CI while you're solo. The trade-off: keep the Android and backend builds independent, with CI path filters so each runs only when its folder changes.
+The plan started with one monorepo. On 16 Dec 2026, before any backend code, Jeevan chose separate repos, so that each side can be studied on its own ([ADR 0002](../adr/0002-separate-repos.md)). The trade-off: a change to both sides takes two PRs, and from Week 3 the API contract keeps the two sides in step.
 
 ## Production-grade setup
 
@@ -358,7 +361,7 @@ android {
 - **Signing:** your upload key lives in GitHub Secrets (base64 keystore + passwords). Google holds the real app signing key (Play App Signing), so a leaked upload key can be reset.
 - **Versioning:** `versionCode` = the CI run number, so it always goes up; `versionName` = the git tag.
 - **Upload to Play** from CI with Gradle Play Publisher (or Fastlane).
-- **Path filters:** Android jobs run only when `android/**` changes, backend jobs only for `backend/**`.
+- **One workflow set per repo:** `hisab` runs the Android jobs, and `android.yml` first checks whether `android/**` changed, so docs-only PRs skip the build. `hisab-backend` runs the backend jobs on every PR.
 
 ### Quality gates
 
@@ -443,7 +446,7 @@ Each week lists what to learn, what to build, the minimum if the week goes badly
 ### Week 2 (14 Dec) — Foundations II: backend skeleton and money logic
 
 - **Learn:** Spring Boot project anatomy; profiles; Flyway; Docker Compose; Testcontainers; value objects; the Strategy pattern.
-- **Build:** a Spring Boot 4 app (Java 21+, Gradle) with `local`, `staging` and `prod` profiles; Postgres in Docker Compose (Redis moved to Week 14, its first user); Flyway `V1`; Actuator health; Swagger UI; `ProblemDetail` errors; request-ID logging; the first Testcontainers test; a `backend.yml` CI workflow. In `:core:model`: `Money` and the three split strategies, with tests.
+- **Build:** a Spring Boot 4 app (Java 21+, Gradle), in its own repo, `hisab-backend`, with `local`, `staging` and `prod` profiles; Postgres in Docker Compose (Redis moved to Week 14, its first user); Flyway `V1`; Actuator health; Swagger UI; `ProblemDetail` errors; request-ID logging; the first Testcontainers test; a `backend.yml` CI workflow. In `:core:model`: `Money` and the three split strategies, with tests.
 - **Minimum:** the backend runs on Postgres + `Money` with tests.
 - **Interview payoff:** "How do you structure a Spring Boot service?"; "Why is money a `Long`?"
 
@@ -452,7 +455,7 @@ Each week lists what to learn, what to build, the minimum if the week goes badly
 ### Week 3 (21 Dec) — Foundations III: API contract, mock server and app shell
 
 - **Learn:** OpenAPI basics; the contract-first workflow; mock servers; Navigation 3; fake repositories.
-- **Build:** a `docs/api/openapi.yaml` skeleton (auth, groups, expenses) with examples; a mock server from it; the CI check that compares the backend's live spec with the file; the app shell — bottom navigation plus Groups, Group detail, Activity and Account screens with fake data, matching the designs.
+- **Build:** an `openapi.yaml` skeleton (auth, groups, expenses) with examples, in the repo the Week 3 doc picks (there are two repos from Week 2); a mock server from it; the CI check that compares the backend's live spec with the file; the app shell — bottom navigation plus Groups, Group detail, Activity and Account screens with fake data, matching the designs.
 - **Minimum:** contract skeleton + navigation shell.
 - **Interview payoff:** "How do frontend and backend teams stay in sync?"
 

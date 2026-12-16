@@ -1,10 +1,18 @@
 # Week 2 — The backend skeleton and the money rules
 
-**Version 1** · written Wed 16 Dec 2026 · planned week: Mon 14 – Sun 20 Dec 2026 (we start two days late; the later weeks keep their dates unless this one runs over)
-**Status:** written, waiting for Jeevan to read and question it. **No code until he asks for it.** Until he says otherwise, the open decisions in Part 5 follow the recommendations.
-**The model for this doc:** `docs/weeks/week-01.md`. Same parts, same order.
+**Version 2** · written Wed 16 Dec 2026, revised the same day after Jeevan's feedback · planned from Mon 14 Dec 2026; with the new way of working it likely runs 8 to 10 days (decision 9 in Part 5)
+**Status:** waiting for Jeevan to read and question it. **No code until he asks for it.** Until he says otherwise, the open decisions in Part 5 follow the recommendations.
+**The model for this doc:** `docs/weeks/week-01.md`, plus a new Part 0 that comes first.
 
 ## Start here
+
+> **What changed in version 2, after your feedback**
+>
+> - **The picture first.** A new Part 0 lists what this week must do (the functional requirements) and draws the expected flows, before any learning.
+> - **Two repos.** The backend gets its own repo, `hisab-backend`. `hisab` keeps the Android app and every doc (Topic 14, Plan update 4).
+> - **One PR at a time.** I open the next PR only when you've finished the current round (Part 0.3, Plan update 5).
+> - **Your turn, in every round.** Two PRs of your own, three bug hunts and three short experiments (Part 2), with a new Topic 15 on how to find and fix a bug.
+> - The gates follow the rounds (Part 4), and Part 5 has three new decisions.
 
 ### This week in one picture
 
@@ -12,6 +20,7 @@ Week 1 built the foundation of the house: the app's skeleton, its look and its c
 
 **1. The kitchen behind the restaurant: the backend.** The phone app is the dining room, the part people see. The **backend** is the kitchen: a program on an always-on computer that keeps the one shared record of every group's money, so that Rahul's phone, Priya's phone and yours all agree. This week we build an empty kitchen with its safety kit, and no dishes yet:
 
+- **Its own address:** the backend lives in its own repo, `hisab-backend`, next to the app's repo, `hisab`.
 - **The building:** Spring Boot, the Java framework the backend runs on.
 - **The store room:** PostgreSQL, the database, running in Docker on your laptop.
 - **A logbook of every change to the store room's shelves:** Flyway migrations.
@@ -19,21 +28,22 @@ Week 1 built the foundation of the house: the app's skeleton, its look and its c
 - **One standard complaint form:** every error comes back in the same shape, called Problem Details.
 - **A number on every order ticket:** a request ID on every log line, so one request's story can be found among thousands of lines.
 - **A menu board:** Swagger UI, a web page that lists the backend's addresses.
-- **An inspector at the kitchen door:** a second CI check, `backend`, next to Week 1's `android` check.
+- **An inspector at the kitchen door:** the backend repo's own CI check, `backend`, like Week 1's `android` check in `hisab`.
 
 **2. The cashier's rules: money logic, in the app.** How to hold money exactly, and how to split a bill so that not one paisa goes missing. This is the `Money` class and three ways to split a bill (equal, exact and percent), in a new pure Kotlin module, `:core:model`.
 
 The two halves don't touch yet. They meet in Week 6, when the server checks the splits that the phone sends.
 
-### By Sunday you will have
+### By the end of the week you will have
 
-1. A `backend/` folder with a Spring Boot 4.2 app, written in Java 25, that starts on your laptop with one command and brings its own PostgreSQL in Docker.
+1. A new repo, `hisab-backend`, with a Spring Boot 4.2 app, written in Java 25, that starts on your laptop with one command and brings its own PostgreSQL in Docker.
 2. Three sets of settings, called **profiles**: `local`, `staging` and `prod`.
 3. `/actuator/health` answering `UP`, with the database checked.
 4. Errors in one standard shape, each carrying a request ID that also appears in the logs.
 5. Swagger UI on your laptop.
-6. Tests that start a real PostgreSQL in Docker, and a second CI check, `backend`.
+6. Tests that start a real PostgreSQL in Docker, and the backend repo's own CI check, `backend`.
 7. `:core:model` with `Money` and the equal, exact and percent splits, plus tests that prove ₹100 ÷ 3 is 3334 + 3333 + 3333 paise.
+8. Two PRs of your own merged, three bugs found and fixed, and three experiments done.
 
 No screen changes this week. There are no endpoints for groups or expenses yet: the API contract starts in Week 3, and the first real endpoint (sign-in) comes in Week 4.
 
@@ -42,17 +52,145 @@ No screen changes this week. There are no endpoints for groups or expenses yet: 
 | Part | What's in it | Time |
 | --- | --- | --- |
 | Start here | The goal and the map | 5 min |
-| **Part 1: Learn** | 14 short topics. Topics 1 to 10 are the backend, 11 to 13 are money, 14 is CI | 90 to 110 min |
-| **Part 2: Build** | The 9 steps we follow, and what you'll see after each one | 10 min |
+| **Part 0: The picture first** | What the week must do, the expected flows, and how each round runs | 15 min |
+| **Part 1: Learn** | 15 short topics. Topics 1 to 10 are the backend, 11 to 13 are money, 14 is the two repos, 15 is finding bugs | 100 to 120 min |
+| **Part 2: Build** | The 9 rounds: one PR each, then your turn | 15 min |
 | Part 3: Design | How the design was reached, with diagrams | 30 min |
-| Part 4: Check | Tests, "done when", the three gates, five questions | 10 min |
+| Part 4: Check | Tests, "done when", the gates, five questions | 10 min |
 | **Part 5: Decide** | What I need from you | 5 min |
 | Extras A to C, Glossary | Reference: versions, future seams, risks, a word list | When needed |
 
 - Every topic in Part 1 has the same five parts: **the idea**, **why it matters**, **what teams usually do**, **choices and trade-offs**, and **what we do in Hisaab, and why**.
 - Spring Boot, databases and Docker are newer to you than Android, so Topics 1 to 9 explain more than Week 1 did.
-- Three boxes marked **Plan update** show where this doc changes the Build Plan, and why. They follow my recommendations until you say otherwise, and this doc's pull request updates the Build Plan to match.
+- Five boxes marked **Plan update** show where this doc changes the Build Plan, and why. They follow my recommendations until you say otherwise, and this doc's pull request updates the Build Plan to match.
 - If a word is new, look it up in the **Glossary** at the end.
+
+---
+
+## Part 0: The picture first
+
+Before any learning, here is what we're building and how it should behave. Keep this part open while you read the rest: every topic, round and test points back to it.
+
+### 0.1 What this week must do
+
+A **functional requirement** says what the system must do, written so that you can check it. A **non-functional requirement** says how well it must do it: exact, safe, tested. Each one has a number, so the rounds, the PRs and the tests can point at it.
+
+**The money rules, in the app's `:core:model`**
+
+| ID | It must… | An example you can check | Round |
+| --- | --- | --- | --- |
+| FR-1 | Hold every amount as a whole number of paise, above or below zero | ₹2,499.50 is 249950 paise; "you owe ₹400" is −40000 paise | 2 |
+| FR-2 | Add and subtract exactly, and stop with an error rather than give a wrong number | ₹0.10 + ₹0.20 is exactly ₹0.30; the biggest possible amount plus 1 paisa is an error | 2 |
+| FR-3 | Split a total equally, with shares that add up to exactly the total, and the extra paise going to the first people in the list | ₹100 between 3 people: 3334, 3333 and 3333 paise | 2, 3 |
+| FR-4 | Split by exact amounts, and say how much is left to assign, or how much too much | ₹2,500 as ₹1,000 + ₹1,450: "₹50 left to assign" | 3 |
+| FR-5 | Split by percent, to two decimal places, only when the percents add up to exactly 100% | ₹3,000 at 50%, 30% and 20%: ₹1,500, ₹900 and ₹600; percents that add up to 99.5%: "0.5% left" | 2 (your PR), 3 |
+| FR-6 | Refuse a split that can't be right, with a reason the screen can show | A total of ₹0; nobody chosen; Rahul listed twice; a share below zero | 3 |
+
+**The backend, in `hisab-backend`**
+
+| ID | It must… | An example you can check | Round |
+| --- | --- | --- | --- |
+| FR-7 | Start with one command on your laptop, bringing its own database | `./gradlew bootRun` ends with "Started BackendApplication" | 4, 6 |
+| FR-8 | Change the database only through numbered migration files, and refuse to start if one that has run was edited | `flyway_schema_history` shows version 1; an edited `V1` stops the start | 6 |
+| FR-9 | Answer "are you alive?" and "are you ready?" so that the right action follows | With the database stopped, readiness is `DOWN` and liveness is still `UP` | 7 |
+| FR-10 | Say which build is running | `/actuator/info` shows the version | 7 |
+| FR-11 | Return every error in one standard shape, with no internals | `GET /api/v1/nope` gives a 404 in Problem Details; a crash gives a plain 500 | 8 |
+| FR-12 | Give each request an ID that goes back to the caller and appears on every log line | The same ID in the `X-Request-Id` header, the error body and the log | 8 |
+| FR-13 | List its addresses on a web page, on laptops and staging but not in production | `/swagger-ui.html` opens on your laptop, and is off with the `prod` settings | 7 |
+
+**How well: the non-functional requirements**
+
+| ID | It must be… | How we know |
+| --- | --- | --- |
+| NFR-1 | Exact: no floating point anywhere near money | `Money` takes and gives no `Double`; review |
+| NFR-2 | Tested: every rule above has a test, and every PR runs them | The CI check in each repo |
+| NFR-3 | Safe: no secrets in git, no internals in errors, no personal data in logs | Servers read secrets from the environment; a test for the 500; review |
+| NFR-4 | The same everywhere: one PostgreSQL 18 image on your laptop, in the tests and on the servers | `compose.yaml` and the tests name the same image |
+| NFR-5 | Quick to check: the money rules test in seconds, on plain Java | `:core:model` has no Android in it |
+
+**Not this week:** sign-in, groups, expenses and every screen (Weeks 3 to 6), the API contract (Week 3), the server checking splits (Week 6) and Redis (Week 14).
+
+### 0.2 The expected flows
+
+**Flow 1: splitting a bill.** What the money code must do with any split, before a single class is designed.
+
+```mermaid
+flowchart TD
+  start["A total, and a split:<br/>equal, exact or percent"] --> basic{"Total above 0?<br/>At least one person?<br/>Nobody listed twice?"}
+  basic -- no --> invalid["Invalid, with the reason<br/>that the screen shows"]
+  basic -- yes --> kind{"Which split?"}
+  kind -- equal --> eq["Money.allocate(number of people)"]
+  kind -- exact --> ex{"No amount below 0,<br/>and they add up<br/>to the total?"}
+  kind -- percent --> pc{"No percent below 0,<br/>and they add up<br/>to 100%?"}
+  ex -- no --> invalid
+  pc -- no --> invalid
+  ex -- yes --> ok["Ok: one share per person,<br/>adding up to exactly the total"]
+  pc -- yes --> al["Money.allocate(percents)"]
+  eq --> ok
+  al --> ok
+```
+
+**How to read it:** start at the top and follow the arrows. A diamond is a question, and its arrows are the answers. Every path ends in one of two boxes, Ok or Invalid. There's no third ending: a user's mistake never crashes the app (FR-6).
+
+**Flow 2: the backend, seen from outside.** What you'll do and see at the end of the week, before we look inside.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor You
+  participant B as Backend
+  participant P as PostgreSQL, in Docker
+  You->>B: ./gradlew bootRun
+  B->>P: start it, then bring its tables up to date (V1)
+  B-->>You: Started, on port 8080
+  You->>B: GET /actuator/health
+  B->>P: are you there?
+  B-->>You: 200, UP
+  You->>B: GET /api/v1/nope
+  B-->>You: 404 in Problem Details, with requestId 9d3f…
+  Note over B: the log line for this request also says 9d3f…
+```
+
+**How to read it:** time runs from top to bottom, and each vertical line is one part. You start the backend (1), it starts its own database and brings it up to date (2), and it says it's ready (3). A health check asks the database too (4 to 6). A wrong address gets an error in the standard shape, with an ID (7, 8), and the same ID is in the log. Part 3 opens each of these boxes.
+
+### 0.3 How this week runs: one PR at a time
+
+The week is nine **rounds**. A round is one PR from me, then your turn. I open the next PR only when you say the round is done, so there is only ever one PR of mine to study.
+
+```mermaid
+flowchart TD
+  open["1. I open one PR:<br/>what it must do, a picture, a walkthrough"] --> review["2. You review it:<br/>at least 3 questions or comments"]
+  review --> change{"Anything to change?"}
+  change -- yes --> update["I answer, and update the PR"]
+  update --> review
+  change -- no --> merge["3. You merge it"]
+  merge --> turn["4. Your turn:<br/>an assignment, a bug hunt or an experiment"]
+  turn --> question["5. You answer the round's question<br/>in the learning log, if it has one"]
+  question --> done["6. You tell me 'done'"]
+  done --> open
+```
+
+**How to read it:** start at the top. The small loop (review, then update) repeats until you're happy with the PR. The arrow from the bottom goes back to the top: that's the next round. Nothing new opens while a round is still going.
+
+Your turn is one of three kinds:
+
+| Kind | What you do | How long | This week |
+| --- | --- | --- | --- |
+| **Assignment** | Write real code yourself, with tests, in a PR of your own. I review it like a senior teammate, and you merge it | 1 to 1.5 hours | Round 2: `Money.allocate(ratios)`. Round 7: the schema version in `/actuator/info` |
+| **Bug hunt** | I open a practice PR that looks like a teammate's change and hides one real bug. You find the root cause, push a fix with a test onto its branch, and write down the cause. It's never merged | About 45 minutes | Rounds 3, 6 and 8 |
+| **Experiment** | Try one thing on your laptop, and write two lines about what you saw in the learning log. No PR | 10 to 20 minutes | Rounds 1, 4 and 5 |
+
+> **Plan update 5: one PR at a time, with your turn in every round.**
+>
+> The Product Spec's weekly loop has three gates a week: your review, one change you make by hand, and five answers. On 16 Dec you asked for one PR at a time, for assignments and bug fixing, and for the picture first.
+>
+> - Every week doc now starts with Part 0: the requirements and the expected flows.
+> - I open the next PR only when you've finished the current round. So PRs can never stack, the trap we hit in Week 1.
+> - Every round ends with your turn. Week 1's single "change it yourself" becomes one task per round.
+> - Each of the five questions belongs to a round, and you answer it when that round is done.
+> - **Cost:** about 4 more hours of your time a week, so a week can run longer than seven days (decision 9 in Part 5).
+>
+> This doc's pull request updates the Product Spec's "How each week runs", the Build Plan and `CLAUDE.md` to match.
 
 ---
 
@@ -115,7 +253,7 @@ Spring Boot rests on four ideas:
 
 - Spring Boot **4.2** (released 19 Nov 2026). It's the newest line, and Spring AI 2.1, which we need in Week 15, is built on it.
 - **Java 25**, the newest long-term support (**LTS**) version. Spring Boot 4.2 works with Java 17 to 27.
-- Spring MVC, a Gradle build with its own wrapper in `backend/`, separate from the Android build, and the base package `com.jeevandaka.hisab`.
+- Spring MVC, a Gradle build with its own wrapper in its own repo, `hisab-backend` (Topic 14), and the base package `com.jeevandaka.hisab`.
 - The main class is called `BackendApplication`. Class names carry no product name, like `MainApplication` on Android (ADR 0001).
 
 > **Reading old tutorials safely.**
@@ -283,11 +421,11 @@ group/
 
 **In Hisaab, and why.**
 
-- `backend/compose.yaml` has one service: `postgres:18`, with its port open only on `127.0.0.1`. If something on your laptop already uses port 5432, we change one number.
+- `compose.yaml`, at the top of the `hisab-backend` repo, has one service: `postgres:18`, with its port open only on `127.0.0.1`. If something on your laptop already uses port 5432, we change one number.
 - The data lives in a named volume mounted at `/var/lib/postgresql`. **Careful with old tutorials:** from PostgreSQL 18, the official image keeps its data in `/var/lib/postgresql/18/docker`, and tutorials that mount `/var/lib/postgresql/data` no longer work as expected.
 - The same image runs everywhere: on your laptop, in the tests and, from Week 10, on the server. The Debian-based image, not the small Alpine one, because Alpine's text-sorting rules differ slightly and could make a query sort differently on one machine.
 - Spring Boot starts the container for you on `./gradlew bootRun`. That support is a **development-only** dependency: it never goes into the jar that runs on a server.
-- To wipe the local database and start fresh: `docker compose down -v` in `backend/`. The `-v` deletes the volume, so use it only when you mean it.
+- To wipe the local database and start fresh: `docker compose down -v` in the `hisab-backend` folder. The `-v` deletes the volume, so use it only when you mean it.
 
 > **Plan update 1: Redis waits for Week 14.**
 >
@@ -316,7 +454,7 @@ A **migration** is a numbered SQL file that makes one change to the schema, such
 
 **What teams usually do.**
 
-- **Never edit a migration after it has run anywhere.** Flyway compares checksums on every start and refuses to start if an old file has changed. (You'll try this in Part 4: the Flyway drill.)
+- **Never edit a migration after it has run anywhere.** Flyway compares checksums on every start and refuses to start if an old file has changed. (Bug hunt 2, in Part 2, lets you meet this for real.)
 - Keep one change per migration, and fix a mistake with a new migration ("roll forward"). Flyway's free edition has no "undo".
 - Test migrations against the real database engine (Topic 9).
 - Later, for big changes on a live app, "expand, then contract": add the new column, move the data, and remove the old column only in a later release, because old app versions are still out there.
@@ -334,7 +472,7 @@ A **migration** is a numbered SQL file that makes one change to the schema, such
 
 **In Hisaab, and why.**
 
-- Flyway, with migrations in `backend/src/main/resources/db/migration/`, named `V<number>__<what it does>.sql`, with two underscores.
+- Flyway, with migrations in `src/main/resources/db/migration/` in `hisab-backend`, named `V<number>__<what it does>.sql`, with two underscores.
 - Money columns are always `BIGINT` paise, never `FLOAT` or `DOUBLE` (Build Plan).
 - Flyway's `clean` command, which deletes everything, stays switched off everywhere. That's already Spring Boot's default.
 - No code of ours reads the database yet. Flyway and the health check use it through the connection pool (HikariCP). **JPA**, the standard way to map Java classes to tables, arrives in Week 4 with the first table, `users`.
@@ -543,7 +681,7 @@ Docker is available everywhere our tests run: on your laptop (Docker Desktop), o
 
 **The idea.** **OpenAPI** is a standard file format that describes an API: every address, what it takes, what it returns and which errors it can give. **Swagger UI** is a web page that shows an OpenAPI description and lets you try each call. **springdoc-openapi** reads our Spring code and produces both: the description at `/v3/api-docs` and the page at `/swagger-ui.html`.
 
-**Why it matters.** It's a clickable menu of the backend. More importantly, in Week 3 a CI check compares this live description with our contract file, `docs/api/openapi.yaml`, so the code and the contract can never drift apart.
+**Why it matters.** It's a clickable menu of the backend. More importantly, in Week 3 a CI check compares this live description with our contract file, `openapi.yaml`, so the code and the contract can never drift apart. Now that there are two repos, Week 3 also decides where that file lives (Topic 14).
 
 **What teams usually do.** Either **contract-first** (write the OpenAPI file first, then the code: our way, from Week 3) or **code-first** (write the code, then generate the description from it). Many teams combine them, as we will: the contract file is the truth, and the generated description is how CI checks the code against it. Swagger UI is usually off in production.
 
@@ -660,7 +798,7 @@ The fix is to **allocate**: give everyone the rounded-down share, then hand out 
 
 **In Hisaab, and why.**
 
-- `Money.allocate(parts)` for equal splits, and `Money.allocate(ratios)` for percent splits (and for any split by weights later).
+- `Money.allocate(parts)` for equal splits, and `Money.allocate(ratios)` for percent splits (and for any split by weights later). You write the second one yourself, in round 2.
 - Both refuse a negative amount, zero parts or ratios that are all zero. Those are bugs in the calling code, not user mistakes (Topic 13).
 - The tests prove the shares always add up, over 10,000 random cases (Part 4).
 
@@ -717,22 +855,38 @@ sealed interface SplitResult {
 
 This is a sketch: the bodies and the exact names come in the pull request. Every split checks the same basic rules first (the total is above zero, there's at least one person, nobody is listed twice), then its own: no share or percent below zero, and amounts or percents that add up exactly. Part 3 shows how this design was reached, including two drafts that didn't survive.
 
-### Topic 14: Two builds, two checks, and where things run
+### Topic 14: Two repos, two checks, and where things run
 
-**The idea.** From this week, the repo holds two separate Gradle builds: `android/` and `backend/`. Each has its own CI workflow, and so its own check on every pull request: `android` and `backend`.
+**The idea.** A **monorepo** keeps several projects in one repo. **Separate repos** (sometimes called a **polyrepo**) give each project its own. Week 1 planned one repo, with the backend arriving as a `backend/` folder. You've now chosen two: the app stays in `hisab`, and the backend gets its own repo, `hisab-backend`.
 
-**Why it matters.** A backend change shouldn't wait for an Android build, or the other way round. And both checks must be green before anything merges.
+*Analogy:* one big house for the whole family, or two flats in the same building. In the house, everything is under one roof, but every visitor walks through every room. Each flat has its own door and keys, and visiting the other means a walk down the corridor.
+
+**Why it matters.** Where code lives decides how a change travels: how many PRs it takes, which checks run, where the docs live, and how the app and the backend keep agreeing with each other.
 
 **What teams usually do.**
 
-- Use the same trick as Week 1 (Topic 9): every workflow always starts, then asks "did my folder change?". If not, its job is skipped, which counts as passed. A path filter on the trigger itself would leave a required check waiting forever.
-- Cache downloads, and save the test reports when something fails.
-- Run tests that need Docker in CI as well: GitHub's machines have Docker.
+- A few very large companies keep almost everything in one huge monorepo, with special tools that build only what changed.
+- Many product companies keep the Android app, the iOS app and the backend in separate repos, each owned by its own team, with its own CI and its own release rhythm.
+- With separate repos, the **API contract** is the agreement between them. It carries a version, and each side's CI checks itself against it.
+- Shared docs live in one agreed home, and each repo's README links to it.
 
 **Choices and trade-offs.**
 
-- **One workflow for both builds, or two?** One file is simpler to find, but every change runs everything. Two workflows run independently and fail independently. We use two.
-- **Where does the backend run during the week?**
+| | One repo (Week 1's plan) | Two repos (your choice) |
+| --- | --- | --- |
+| A change to both sides | One PR | Two PRs, merged in order: the contract first, then each side |
+| CI | Each workflow first asks "did my folder change?" | Each repo builds only itself, so the backend needs no folder check |
+| Studying the code | Everything in one place, in one long list of PRs | Each repo is smaller, and each list of PRs tells one story |
+| Keeping both sides in step | Automatic: one commit holds one version of both | Takes care: the contract carries a version, and each side says which one it speaks |
+| For a recruiter | One repo to show | A clean Android repo, with a backend repo next to it |
+
+**In Hisaab, and why.**
+
+- **`jeevandaka/hisab`:** the Android app and every doc: the plan, the spec, the designs, the week docs (backend weeks too), the decision records and the learning log. It keeps its name, so no link breaks.
+- **`jeevandaka/hisab-backend`:** the backend, with its files at the top of the repo (`build.gradle.kts`, `compose.yaml`, `src/`), its own CI, a short README and `CLAUDE.md` that point to the docs in `hisab`, a copy of the PR template, and its own brand guard.
+- **Why two:** you asked for it on 16 Dec, so that each side can be studied on its own, one PR at a time. It's also how many teams you'll join are set up.
+- **The bridge between them:** from Week 3, the API contract. Week 3 decides where it lives and how each repo checks itself against it. One catch to know now: both repos are private, so one repo's CI can read the other only with a token, kept as a GitHub secret.
+- **Where things run during the week:**
 
   | Place | What it needs | Notes |
   | --- | --- | --- |
@@ -740,65 +894,244 @@ This is a sketch: the bodies and the exact names come in the pull request. Every
   | GitHub Actions | Nothing: Docker and Java are there | The judge for every pull request, as in Week 1 |
   | My cloud machine | Docker, Maven Central and Docker Hub | **Checked on 16 Dec:** Docker runs, a PostgreSQL 18 image downloads and starts, and JDK 25 installs. So I can run the backend and all its tests, Testcontainers included, before every push |
 
+- **Each repo has its own check.**
+  - In `hisab-backend`, a new workflow, `backend.yml`, runs on every pull request and every push to `main`: (1) the **brand guard**, which fails if the product name appears in the backend's code, because the backend never types it (Extras B); (2) JDK 25 and Gradle, with caching; (3) `spotlessCheck` (formatting, with google-java-format), `test` (every test, Testcontainers included) and `bootJar` (the runnable jar); (4) if something fails, it uploads the test reports. There's no "did my folder change?" step: every file in that repo is the backend.
+  - In `hisab`, `android.yml` also runs `:core:model`'s tests. A pure Kotlin module names its test task `test`, not `testDebugUnitTest`, so CI must ask for it. The PR picks the safest way, so that future pure Kotlin modules can't be forgotten.
+
+> **Plan update 4: two repos instead of one.**
+>
+> The Build Plan, the Product Spec and Week 1 planned one repo with `android/`, `backend/` and `docs/`. On 16 Dec you chose to give the backend its own repo.
+>
+> - `hisab` keeps the app and every doc. `hisab-backend` is new, and you create it (Part 5).
+> - **What changes:** the backend's CI needs no folder check; the backend repo gets its own README, `CLAUDE.md`, PR template and brand guard; a change to both sides takes two PRs, contract first.
+> - **What it costs:** keeping the two sides in step takes care from Week 3, when the contract arrives.
+> - This doc's pull request updates the Build Plan, the Product Spec, `CLAUDE.md` and the README, and adds the decision record `docs/adr/0002-separate-repos.md`.
+
+### Topic 15: Finding and fixing a bug
+
+**The idea.** A **bug** is a gap between what the code should do and what it does. Changing lines until it seems to work is slow, and often hides the bug instead of fixing it. Good developers follow the same few steps every time:
+
+```mermaid
+flowchart TD
+  see["1. Notice it:<br/>a red check, a report"] --> repro["2. Reproduce it,<br/>every time"]
+  repro --> test["3. Write a test<br/>that fails"]
+  test --> narrow["4. Narrow it down:<br/>error, diff, logs, debugger"]
+  narrow --> cause["5. Find the root cause:<br/>ask why until it stops"]
+  cause --> fix["6. Fix the cause"]
+  fix --> keep["7. The test passes:<br/>keep it forever"]
+```
+
+**How to read it:** top to bottom, one step after another. The failing test (3) comes before any fix: it proves you understand the bug, and it tells you when the bug is gone.
+
+- **Reproduce:** make it happen on purpose, every time. "It failed once" isn't enough to work with.
+- **Narrow it down:** read the error message and the **stack trace** (the list of calls that led to the error) from the first line that's in our code. Look at what changed recently (`git log`, `git diff`). Add a log line, or stop the code at a **breakpoint** in the debugger and look at the values. If it "used to work", `git bisect` finds the commit that broke it by halving the history again and again.
+- **Find the root cause:** keep asking "why?". "The shares add up to ₹9.99." Why? "Each share was rounded down." Why? "The code no longer calls `allocate`." That last answer is the cause. Teams call this the **five whys**.
+- **Fix the cause, not the symptom:** adding the missing paisa to the last share would make the test pass, and hide the real bug for the next input.
+- **Keep the test:** a **regression test** stops a fixed bug from coming back.
+
+*Analogy:* a good doctor. Notice the symptom, run a test that shows it, find the cause, treat the cause and not just the fever, and check again afterwards.
+
+**Why it matters.** Most of a developer's time goes into reading and fixing code, not writing new code. "Tell me about a hard bug you fixed" is a classic interview question, and these steps are the shape of a good answer.
+
+**What teams usually do.**
+
+- A bug arrives as a ticket (a GitHub **Issue**, or a Jira ticket) with the steps to reproduce it, what was expected and what happened instead. Or a reviewer catches it before it merges, which is far cheaper.
+- The fix is its own small PR, whose description names the root cause, with a regression test.
+- After a serious bug on a live app, a short write-up called a **postmortem** asks what let it through. It's **blameless**: about the process, not the person.
+
+**Choices and trade-offs.**
+
+| Tool | Good for | Its limit |
+| --- | --- | --- |
+| A test | Showing the bug, and proving it stays fixed | You first need a guess about where the bug is |
+| The debugger (IntelliJ or Android Studio) | Seeing every value at one moment | Only on your laptop, one moment at a time |
+| Log lines | Following a story over time, on a server too | You see only what someone chose to log |
+| `git diff` and `git bisect` | "It worked yesterday" | They find *when* it broke, not *why* |
+
 **In Hisaab, and why.**
 
-- A new workflow, `backend.yml`, on every pull request and every push to `main`:
-  1. Did `backend/` (or this workflow, or the brand guard) change? If not, skip, which counts as passed.
-  2. The **brand guard**, which now checks `backend/` as well as `android/`. The backend never types the product name; see Extras B.
-  3. Set up JDK 25 and Gradle, with caching.
-  4. `spotlessCheck` (formatting, with google-java-format), `test` (every test, including Testcontainers), and `bootJar` (the runnable jar).
-  5. If something fails, upload the test reports.
-- `android.yml` also runs `:core:model`'s tests. A pure Kotlin module names its test task `test`, not `testDebugUnitTest`, so CI must ask for it. The pull request picks the safest way, so that future pure Kotlin modules can't be forgotten.
+- Three bug hunts this week (Part 2). Each is a practice PR that hides one real bug, the way a teammate's change might. Two show up as a red check, and one only when you run the code.
+- Follow the steps above: reproduce it, write the failing test first, find the root cause, fix it, and write the cause in a comment on the PR.
+- The backend has a debugger too: IntelliJ's **Debug** button runs it with breakpoints, the same way Android Studio does for the app.
+- Each bug hunt has three hints, from gentle to strong. Try for 30 minutes before you open one. Getting stuck is part of the practice, not a failure.
 
 ---
 
-## Part 2: Build
+## Part 2: Build, one round at a time
 
-Each step is one pull request with one concern. Every PR comes with a walkthrough (what each file does, why this design, which alternatives were rejected) and green CI, and updates any doc it affects. You review each one before it merges.
+Each round is one PR from me, then your turn (Part 0.3). I open the next PR only when you tell me the round is done. Every PR targets `main` in its own repo, and every PR description starts with what it must do (the numbers from Part 0.1) and a small picture of its flow, before the walkthrough: what each file does, why this design, and which alternatives were rejected.
 
-**Every PR targets `main`.** That's the lesson from Week 1's stacked PRs. A PR that builds on an earlier one also shows the earlier one's files until that one merges, so each PR links to its own commit, which shows only its own change.
-
-| Step | PR title | What it does | What you'll see after it |
+| Round | Repo | My PR | Your turn |
 | --- | --- | --- | --- |
-| 1 | `docs: week 2 plan and decisions` | This doc; the Build Plan updated for the three Plan updates; the Week 2 questions in `docs/learning-log.md`; the status lines in `CLAUDE.md` and `README.md` | Docs only. **This is the PR you're reading** |
-| 2 | `build: pure kotlin module core:model` | A new convention plugin, `hisab.jvm.library`; the empty `:core:model` module; JUnit 6 for its tests; `android.yml` runs them | The Android build has a third module, and CI runs its (first) test |
-| 3 | `feat(model): money` | `Money`, with exact arithmetic and `allocate`, and its tests | ₹100 ÷ 3 = 3334 + 3333 + 3333, proven by a test |
-| 4 | `feat(model): split strategies` | `UserId`, `Share`, `PercentShare`, `SplitStrategy` with `EqualSplit`, `ExactSplit` and `PercentSplit`, `SplitResult` and `SplitProblem`; table tests and random tests | Every split rule proven, including "₹50 left to assign" |
-| 5 | `build: backend skeleton` | `backend/` with its Gradle wrapper, version catalog, Java 25, Spring Boot 4.2 and Spotless with google-java-format; `BackendApplication`; the shared and per-profile settings files; the README gets "Run the backend" and `CLAUDE.md` gets the `backend/` row | `./gradlew bootRun` starts an (empty) backend on port 8080 |
-| 6 | `ci: backend workflow` | `backend.yml`, with the "did `backend/` change?" check; the brand guard covers `backend/`; `docs/brand.md` updated | A second check, `backend`, on every PR from now on |
-| 7 | `feat(backend): postgres, flyway and the first testcontainers test` | `compose.yaml` with PostgreSQL 18; the JDBC and Flyway starters; `V1__init.sql`; Spring Boot's Docker Compose support; the first Testcontainers test | `bootRun` starts PostgreSQL in Docker too, and `flyway_schema_history` shows version 1 |
-| 8 | `feat(backend): health, info and swagger ui` | Actuator with health (liveness and readiness) and info; springdoc's Swagger UI; the per-profile differences, with a test that starts the `prod` settings | `/actuator/health` says `UP`, and Swagger UI opens |
-| 9 | `feat(backend): problem details and request ids` | `RequestIdFilter`, `ProblemDetailsHandler`, the log formats (text locally, JSON on servers), and their tests | A wrong address returns Problem Details with a request ID, and that ID is in the log |
+| 0 | `hisab` | `docs: week 2 plan and decisions` (**this one**) | Read, question and decide (Part 5), and create the backend repo |
+| 1 | `hisab` | `build: pure kotlin module core:model` | Experiment: break the wall |
+| 2 | `hisab` | `feat(model): money` | **Assignment:** `Money.allocate(ratios)`, in your own PR |
+| 3 | `hisab` | `feat(model): split strategies` | **Bug hunt 1:** the lost paisa |
+| 4 | `hisab-backend` | `build: backend skeleton` | Experiment: which setting wins? |
+| 5 | `hisab-backend` | `ci: backend workflow` | Experiment: your first red check |
+| 6 | `hisab-backend` | `feat: postgres, flyway and the first testcontainers test` | **Bug hunt 2:** green check, broken laptop |
+| 7 | `hisab-backend` | `feat: health, info and swagger ui` | **Assignment:** the schema version in `/actuator/info`, in your own PR |
+| 8 | `hisab-backend` | `feat: problem details and request ids` | **Bug hunt 3:** errors lost their shape |
 
-**Why this order.** The docs (step 1) come first, so the repo records the decisions before any code follows them. The money track (steps 2 to 4) is small, pure logic, and a gentle start. On the backend, the skeleton (step 5) and its CI (step 6) come before any real code, so every later step is checked, as in Week 1. The database (step 7) comes before health (step 8), because the health check reports on the database.
+**Why this order.** The money rounds (1 to 3) come first: small, pure logic in a repo you know, while the backend repo gets set up. On the backend, the skeleton (4) and its CI (5) come before any real code, so every later round is checked, as in Week 1. The database (6) comes before health (7), because the health check reports on the database. Your two assignments sit where the next round builds on them: round 3's percent split uses your `allocate(ratios)`.
 
-**The minimum, if the week goes badly:** steps 2, 3, 5, 6 and 7. That's the Build Plan's "the backend runs on Postgres + `Money` with tests". Health (step 8) is small and normally comes along. The split strategies (step 4) and Problem Details (step 9) can move to Week 3.
+**The minimum, if the week goes badly:** rounds 1, 2, 4, 5 and 6, with their turns. That's the Build Plan's "the backend runs on Postgres + `Money` with tests". Rounds 3, 7 and 8 can move to Week 3.
 
-**The folders after this week:**
+### The rounds in detail
+
+#### Round 1 · `hisab` · `build: pure kotlin module core:model`
+
+- **What it adds:** a new convention plugin, `hisab.jvm.library`; the `:core:model` module with its first test; JUnit 6 for its tests; `android.yml` runs them.
+- **Must do:** NFR-5. **You'll see:** CI runs `:core:model`'s first test, in a second or two.
+- **Your turn, an experiment: break the wall (10 minutes).** Add `import android.util.Log` to any file in `:core:model` and run `./gradlew :core:model:test`. Read the error, then undo the change. In the learning log, write two lines: what failed, and why we *want* this module to fail that way.
+
+#### Round 2 · `hisab` · `feat(model): money`
+
+- **What it adds:** `Money`, a value class over `Long` paise, with `plus`, `minus`, `unaryMinus`, comparisons, `ZERO`, `ofRupees(…)` and `allocate(parts)`, with its tests.
+- **Must do:** FR-1, FR-2 and FR-3. **You'll see:** a test proving ₹100 ÷ 3 = 3334 + 3333 + 3333 paise.
+- **Your turn, an assignment: `Money.allocate(ratios)`, in your own PR (1 to 1.5 hours).** Round 3's percent split needs it, so round 3 builds on your code.
+  - **The function:** `fun allocate(ratios: List<Int>): List<Money>`. Each share is the total × its ratio ÷ the sum of all the ratios, rounded down. Then the leftover paise go one each to the first people whose ratio isn't zero (Topic 12).
+  - **It refuses, with `require(…)`:** an amount below zero, an empty list, a ratio below zero, and ratios that are all zero. It multiplies with `Math.multiplyExact`, so a huge amount fails loudly instead of wrapping round.
+  - **Write these tests first**, as one parameterized test, and watch them fail:
+
+    | Amount (paise) | Ratios | Expected shares (paise) |
+    | --- | --- | --- |
+    | 1000 | 3333, 3333, 3334 | 334, 333, 333 |
+    | 1000 | 0, 3333, 3333, 3334 | 0, 334, 333, 333 |
+    | 300000 | 5000, 3000, 2000 | 150000, 90000, 60000 |
+    | 1 | 1, 1 | 1, 0 |
+    | 1000 | 0, 0 | refused |
+    | −1000 | 1, 1 | refused |
+    | `Long.MAX_VALUE` | 2, 1 | refused: overflow |
+
+  - **Done when:** your branch, your PR with the template filled in, a green check, my review comments answered, and you merge it.
+- **Then answer:** question 1 (Money) in the learning log.
+
+#### Round 3 · `hisab` · `feat(model): split strategies`
+
+- **What it adds:** `UserId`, `Share`, `PercentShare`, the sealed `SplitStrategy` with `EqualSplit`, `ExactSplit` and `PercentSplit`, `SplitResult` and `SplitProblem`; table tests, and 10,000 random cases.
+- **Must do:** FR-3, FR-4, FR-5 and FR-6. **You'll see:** "₹50 left to assign" proven by a test, and your `allocate(ratios)` working inside `PercentSplit`.
+- **Your turn, bug hunt 1: the lost paisa (about 45 minutes).** I open a practice PR, `refactor(model): simpler percent maths`, and its `android` check is red. Find out why, push a fix with a test that would have caught it onto the PR's branch, and write the root cause in a comment.
+
+  <details><summary>Hint 1 (gentle)</summary>
+
+  Open the failed check and read the failing test's message. Which rule broke, and for which input?
+
+  </details>
+  <details><summary>Hint 2</summary>
+
+  Run that test on your laptop and add up the shares. Then read the PR's diff: what does the "simpler maths" no longer call?
+
+  </details>
+  <details><summary>Hint 3 (strong)</summary>
+
+  Rounding each share on its own loses the leftover paise (Topic 12).
+
+  </details>
+
+- **A stretch, only if you want more:** a fourth split, "by shares" (Rahul and Priya 2 shares each, Jeevan 1), on a branch of your own. It's about 20 lines on top of your `allocate(ratios)`, and it shows the Strategy pattern letting you add a split without touching the other three. Version 1.0 doesn't ship it, so it stays on the branch.
+- **Then answer:** question 2 (Splits).
+
+#### Round 4 · `hisab-backend` · `build: backend skeleton`
+
+- **What it adds:** the Gradle wrapper and version catalog, Java 25, Spring Boot 4.2 and Spotless with google-java-format; `BackendApplication`; the shared and per-profile settings files; the repo's README ("Run the backend"), a short `CLAUDE.md` that points to the rules in `hisab`, `.gitignore`, `.gitattributes` and the PR template.
+- **Must do:** FR-7, without the database yet. **You'll see:** `./gradlew bootRun` starts an empty backend on port 8080.
+- **Your turn, an experiment: which setting wins? (15 minutes).** Start the backend with `SERVER_PORT=9090 ./gradlew bootRun` (in PowerShell: `$env:SERVER_PORT=9090; ./gradlew bootRun`) and check which port it uses. Then add `server.port: 9091` to `application-local.yml`, and start it with and without the variable. In the learning log, write which one won, and why (Topic 3).
+- **Then answer:** question 3 (Spring Boot).
+
+#### Round 5 · `hisab-backend` · `ci: backend workflow`
+
+- **What it adds:** `backend.yml`, with the brand guard, JDK 25 and Gradle with caching, `spotlessCheck`, `test` and `bootJar`, and the test reports when something fails; the brand guard script for this repo.
+- **Must do:** NFR-2. **You'll see:** a `backend` check on every PR in `hisab-backend`.
+- **Your turn, an experiment: your first red check (20 minutes).** On a new branch, break the formatting of one line in `BackendApplication.java` (an extra space is enough), push it and open a draft PR. Watch `backend` fail at `spotlessCheck`, and read its log. Run `./gradlew spotlessApply`, push again and watch it turn green. Then close the PR and delete the branch.
+
+#### Round 6 · `hisab-backend` · `feat: postgres, flyway and the first testcontainers test`
+
+- **What it adds:** `compose.yaml` with PostgreSQL 18; the JDBC and Flyway starters; Spring Boot's Docker Compose support (development only); `V1__init.sql`; the staging and prod database settings, read from environment variables; the first Testcontainers test.
+- **Must do:** FR-7, FR-8 and NFR-4. **You'll see:** `bootRun` starts PostgreSQL too, and `flyway_schema_history` shows version 1 (open it in IntelliJ's **Database** tool window).
+- **Your turn, bug hunt 2: green check, broken laptop (about 45 minutes).** First run `main`'s backend once, so that your local database has run `V1`. Then I open a practice PR, `docs: clearer schema comment`, and its `backend` check is green. Try it as its "How to try it" says, and the backend won't start on your laptop. Find out why CI is green while your laptop fails, and fix it the right way.
+
+  <details><summary>Hint 1 (gentle)</summary>
+
+  Read the first error line of the startup log, slowly, word by word.
+
+  </details>
+  <details><summary>Hint 2</summary>
+
+  What does Flyway keep for each migration that has run (Topic 5)? Where does CI's database come from, and where does yours?
+
+  </details>
+  <details><summary>Hint 3 (strong)</summary>
+
+  A migration that has run anywhere is never edited. Where does a change to the database go instead?
+
+  </details>
+
+- **A stretch:** a step in `backend.yml` that fails when a PR edits a migration file that already exists, so CI catches this next time.
+- **Then answer:** question 4 (Database).
+
+#### Round 7 · `hisab-backend` · `feat: health, info and swagger ui`
+
+- **What it adds:** Actuator with health (liveness and readiness) and info; springdoc's Swagger UI; the per-profile differences, with a test that starts the `prod` settings.
+- **Must do:** FR-9, FR-10 and FR-13. **You'll see:** `/actuator/health` says `UP`, and Swagger UI opens.
+- **Your turn, an assignment: the schema version in `/actuator/info`, in your own PR (1 to 1.5 hours).** "Which migration has run on staging?" is a real question on a real team. Write your first Spring bean: an `InfoContributor` that adds `"database": {"schemaVersion": "1"}` to `/actuator/info`.
+  - There are two ways to get the number: ask Flyway's own bean (`flyway.info().current()`), or read the `flyway_schema_history` table with `JdbcClient`. Pick one, and say why in your PR.
+  - Ask for what you need in the constructor (constructor injection, Topic 1).
+  - Add a test that starts the backend with Testcontainers and checks the new field.
+  - Also do the health drill from Part 4.
+
+#### Round 8 · `hisab-backend` · `feat: problem details and request ids`
+
+- **What it adds:** `RequestIdFilter`, `ProblemDetailsHandler`, the log formats (text locally, JSON on servers), and their tests.
+- **Must do:** FR-11 and FR-12. **You'll see:** a wrong address returns Problem Details with a request ID, and that ID is in the log.
+- **Your turn, bug hunt 3: errors lost their shape (about 45 minutes).** I open a practice PR, `refactor: one shared package for web classes`, and its `backend` check is red: the error tests no longer get Problem Details back. Find out why Spring no longer uses our handler, and fix it.
+
+  <details><summary>Hint 1 (gentle)</summary>
+
+  The handler class still exists, and it still compiles. So does Spring know about it?
+
+  </details>
+  <details><summary>Hint 2</summary>
+
+  How does Spring find the classes it builds (Topic 1)? Where does it start looking?
+
+  </details>
+  <details><summary>Hint 3 (strong)</summary>
+
+  Compare the handler's package with `BackendApplication`'s package.
+
+  </details>
+
+- **Then answer:** question 5 (Production habits).
+
+**How a bug hunt runs.** The practice PR is labelled `practice` and is never merged, so `main` never holds a planted bug. Its description reads like a teammate's: what the change does and how to try it, with no clue about the bug. You fix it on the PR's own branch, so the fix shows up right there in the PR. When you're done, ask me to review your fix. Then I close the PR and delete its branch.
+
+### The two repos after this week
 
 ```
-hisab/
-├── .github/workflows/
-│   ├── android.yml               ← also runs :core:model's tests
-│   └── backend.yml               ← new: the backend check
-├── scripts/brand-guard.sh        ← now checks backend/ too
-├── docs/                         ← this doc, the updated Build Plan, brand.md
-├── android/
-│   ├── build-logic/convention/   ← + hisab.jvm.library
-│   └── core/model/               ← new: Money and the splits, pure Kotlin
-└── backend/                      ← new: its own Gradle build
-    ├── build.gradle.kts
-    ├── settings.gradle.kts
-    ├── gradle/libs.versions.toml ← the versions Spring Boot's BOM doesn't pick
-    ├── compose.yaml              ← PostgreSQL 18 for your laptop
-    └── src/
-        ├── main/java/com/jeevandaka/hisab/
-        │   ├── BackendApplication.java
-        │   └── common/           ← request IDs and errors, for every feature
-        ├── main/resources/
-        │   ├── application.yml   ← plus application-local, -staging and -prod
-        │   └── db/migration/V1__init.sql
-        └── test/java/…           ← unit, slice and Testcontainers tests
+hisab/                              ← the app and every doc
+├── .github/workflows/android.yml   ← also runs :core:model's tests
+├── docs/                           ← this doc, the Build Plan, ADR 0002
+└── android/
+    ├── build-logic/convention/     ← + hisab.jvm.library
+    └── core/model/                 ← new: Money and the splits, pure Kotlin
+
+hisab-backend/                      ← new repo: the backend
+├── .github/workflows/backend.yml   ← its own check
+├── .github/pull_request_template.md
+├── scripts/brand-guard.sh          ← the backend never types the product name
+├── README.md, CLAUDE.md            ← both point to the docs in hisab
+├── build.gradle.kts, settings.gradle.kts
+├── gradle/libs.versions.toml       ← the versions Spring Boot's BOM doesn't pick
+├── compose.yaml                    ← PostgreSQL 18 for your laptop
+└── src/
+    ├── main/java/com/jeevandaka/hisab/
+    │   ├── BackendApplication.java
+    │   └── common/                 ← request IDs and errors, for every feature
+    ├── main/resources/
+    │   ├── application.yml         ← plus application-local, -staging and -prod
+    │   └── db/migration/V1__init.sql
+    └── test/java/…                 ← unit, slice and Testcontainers tests
 ```
 
 ### What you'll see this week
@@ -806,7 +1139,7 @@ hisab/
 There's no new screen. You'll see the backend in a terminal and a browser:
 
 ```
-$ cd backend
+$ cd hisab-backend
 $ ./gradlew bootRun
 … Started BackendApplication in 3.4 seconds
 
@@ -826,7 +1159,7 @@ And in a browser, `http://localhost:8080/swagger-ui.html`.
 
 **Designs used:** none. Nothing on screen changes this week.
 
-**API contract changes:** none. The contract file (`docs/api/openapi.yaml`) starts in Week 3. This week's addresses come from Actuator and springdoc, not from our own code.
+**API contract changes:** none. The contract starts in Week 3. This week's addresses come from Actuator and springdoc, not from our own code.
 
 ---
 
@@ -923,7 +1256,7 @@ sequenceDiagram
 
 ### 3.4 LLD: the backend pieces, and how they were reached
 
-**Step 1: the use cases.** What must this week's backend let someone do?
+**Step 1: the use cases.** What must this week's backend let someone do? These are Part 0's FR-7 to FR-13, told as small stories.
 
 1. I run one command and get a working backend with its database.
 2. Docker or a monitor asks "are you alive?" and "are you ready?", and gets answers that lead to the right action.
@@ -1035,6 +1368,8 @@ flowchart TB
 This is the classic "Design Splitwise" core, so it gets the full six steps from the Build Plan.
 
 #### Step 1: Write the use cases as plain sentences
+
+These are Part 0's FR-1 to FR-6, told as small stories.
 
 1. Split ₹1,200 equally between Rahul, Priya and me: ₹400 each.
 2. Split ₹100 equally between three people: 3334, 3333 and 3333 paise, and the same people get the extra paisa every time.
@@ -1223,29 +1558,27 @@ classDiagram
 
 **How to read it:** a dotted line with a hollow triangle means "is a kind of": `EqualSplit` is a kind of `SplitStrategy`. A filled diamond means "is made of": an `ExactSplit` is made of its shares. A plain arrow means "has one". A dotted arrow means "uses": `EqualSplit` uses `Money.allocate`. `List~Money~` is how the diagram writes `List<Money>`. The tag in `<< >>` says what kind of thing it is; the four classes without a tag are data classes.
 
-### 3.7 A pull request through two checks
+### 3.7 A pull request in each repo
 
 ```mermaid
 sequenceDiagram
   autonumber
   participant Dev as Claude or you
-  participant GH as GitHub PR
+  participant H as PR in hisab
   participant A as android.yml
+  participant K as PR in hisab-backend
   participant B as backend.yml
-  Dev->>GH: push a branch, open a PR
-  par Both workflows start
-    GH->>A: pull_request event
-    A->>A: did android/ change?
-    A-->>GH: run every Android check, or skip, which counts as passed
-  and
-    GH->>B: pull_request event
-    B->>B: did backend/ change?
-    B-->>GH: brand guard, format, tests with Docker and the jar, or skip
-  end
-  GH-->>Dev: merge only with both checks green and your review
+  Dev->>H: push a branch, open a PR
+  H->>A: pull_request event
+  A->>A: did android/ change?
+  A-->>H: every Android check, or skip, which counts as passed
+  Dev->>K: push a branch, open a PR
+  K->>B: pull_request event
+  B-->>K: brand guard, format, tests with Docker, the jar
+  Note over H,K: each repo merges on its own, with a green check and your review
 ```
 
-**How to read it:** the `par` box means both workflows run at the same time, each on its own machine. Each one first asks whether its folder changed (3, 6). A docs-only PR, such as this one, skips both, and both count as passed. A merge needs both checks green and your review.
+**How to read it:** two separate stories, one per repo. In `hisab`, `android.yml` first asks whether `android/` changed (3). A docs-only PR, such as this one, skips the build, which counts as passed. In `hisab-backend`, every file is backend code, so `backend.yml` always runs everything (5 to 7). A change to both sides takes two PRs, one in each repo, with the contract first (from Week 3).
 
 ---
 
@@ -1253,63 +1586,78 @@ sequenceDiagram
 
 ### The tests, in plain words
 
+The first four rows live in `hisab` (in `:core:model`), and the next four in `hisab-backend`.
+
 | Test | What it checks | Kind of test |
 | --- | --- | --- |
 | `MoneyTest` | Adding, subtracting, comparing; `ofRupees(100)` is 10000 paise; an overflow stops with an error instead of wrapping round (`Long.MAX_VALUE` plus one paisa) | Unit test, plain Kotlin |
-| `MoneyAllocateTest` | ₹100 ÷ 3 = 3334 + 3333 + 3333; 2 paise ÷ 3 = 1 + 1 + 0; by ratios, including the 0% trap from Draft 4; splitting into zero parts or splitting a negative amount throws | Unit test, with table-style tests (JUnit's **parameterized tests**: one test, many rows of inputs and answers) |
+| `MoneyAllocateTest` | ₹100 ÷ 3 = 3334 + 3333 + 3333; 2 paise ÷ 3 = 1 + 1 + 0; splitting into zero parts or splitting a negative amount throws. By ratios, including the 0% trap from Draft 4: your tests, from your round 2 PR | Unit test, with table-style tests (JUnit's **parameterized tests**: one test, many rows of inputs and answers) |
 | `EqualSplitTest`, `ExactSplitTest`, `PercentSplitTest` | Each use case from Part 3.6, and each `SplitProblem`, including "₹50 left" and "too much by ₹10" | Unit tests |
 | `SplitPropertyTest` | 10,000 random totals and groups, with a fixed seed so a failure can be repeated: shares always add up to the total, no share is ever negative, equal shares differ by at most one paisa, and the extra paise always sit at the front | A **property test**: it checks a rule over many random inputs instead of a few hand-picked ones |
 | `RequestIdFilterTest` | A safe incoming ID is kept; one with a line break, or one that's too long, is replaced; the response always has `X-Request-Id`; MDC is empty after the request, even when the request fails | Unit test with fake requests |
 | `ProblemDetailsHandlerTest` | 404, 400 and 500 come back as `application/problem+json` with a `requestId`; a 500 never shows the exception's message | Slice test (MockMvc), with a small controller that exists only in the test and throws on purpose |
-| `BackendApplicationTests` | The backend starts on a real PostgreSQL 18; Flyway applied version 1; `/actuator/health` is `UP` with the database `UP`; the liveness and readiness addresses answer; `/actuator/info` shows the version; Swagger UI opens | Integration test with Testcontainers |
+| `BackendApplicationTests` | The backend starts on a real PostgreSQL 18; Flyway applied version 1; `/actuator/health` is `UP` with the database `UP`; the liveness and readiness addresses answer; `/actuator/info` shows the version (and, after your round 7 PR, the schema version); Swagger UI opens | Integration test with Testcontainers |
 | `ProdProfileTest` | With the `prod` settings, Swagger UI and the API description are off, and health shows no details | Integration test with Testcontainers |
 | Formatting | Java follows google-java-format, and Kotlin follows ktlint | CI (Spotless) |
-| Brand guard | "Hisaab" is typed only in `android/gradle.properties`, and never under `backend/` | CI |
-| By hand | The Flyway drill and the health drill below | You, once |
+| Brand guard | "Hisaab" is typed only in `android/gradle.properties` in `hisab`, and nowhere in `hisab-backend`'s code | CI, in each repo |
+| Bug hunt fixes | Each fix comes with a regression test that fails before the fix and passes after it | You, in rounds 3, 6 and 8 |
+| By hand | The health drill below; the Flyway lesson comes with bug hunt 2 | You, once |
 
 ### Done when
 
-- [ ] `./gradlew bootRun` in `backend/` starts PostgreSQL in Docker and the backend, and `http://localhost:8080/actuator/health` shows `UP`, with `db` `UP`.
+- [ ] `./gradlew bootRun` in `hisab-backend` starts PostgreSQL in Docker and the backend, and `http://localhost:8080/actuator/health` shows `UP`, with `db` `UP`.
 - [ ] `http://localhost:8080/swagger-ui.html` opens on your laptop.
 - [ ] `curl -i http://localhost:8080/api/v1/nope` returns a 404 Problem Details body with a `requestId`. The same ID is in the `X-Request-Id` header and in the log line.
 - [ ] The tests prove ₹100 ÷ 3 = 3334 + 3333 + 3333 paise, and that shares always add up, over 10,000 random cases.
-- [ ] CI runs both test suites: `android` (with `:core:model`) and `backend` are green on every Week 2 PR, and a docs-only PR skips both and still passes.
-- [ ] **The Flyway drill:** after the backend has started once, change one character in `V1__init.sql` and start it again. Flyway refuses to start, because the checksum doesn't match. Change it back. This is why a migration that has run is never edited.
-- [ ] **The health drill:** while the backend runs, stop the PostgreSQL container (in Docker Desktop, or with `docker compose stop` in `backend/`). `/actuator/health/readiness` turns `DOWN`, and `/actuator/health/liveness` stays `UP`. Start it again, and readiness comes back.
+- [ ] Each repo's check is green on every Week 2 PR: `android` in `hisab` (with `:core:model`), and `backend` in `hisab-backend`. A docs-only PR in `hisab` skips the Android build and still passes.
+- [ ] **Bug hunt 2 is done:** you've watched Flyway refuse an edited migration, and fixed it the right way.
+- [ ] **The health drill:** while the backend runs, stop the PostgreSQL container (in Docker Desktop, or with `docker compose stop` in `hisab-backend`). `/actuator/health/readiness` turns `DOWN`, and `/actuator/health/liveness` stays `UP`. Start it again, and readiness comes back.
+- [ ] All nine rounds are done: your two PRs merged, the three bug hunts fixed and closed, and the three experiments written up in the learning log.
 
-### The three gates
+### The gates, round by round
 
-Nothing merges until all three are done.
+Week 1 had three gates for the whole week. With one PR at a time, they move into each round (Part 0.3):
 
-1. **Review.** Ask at least three questions or leave three comments on each PR.
-2. **Change something yourself.** Pick one:
-   - (a) **A fourth split, "by shares".** For example, Rahul and Priya count as 2 shares each (a couple) and Jeevan as 1. It's about 20 lines on top of `Money.allocate(ratios)`, plus tests, and it shows the Strategy pattern letting you add a split without touching the other three. Version 1.0 ships equal, exact and percent, so we either keep yours on a branch or add "by shares" to the plan.
-   - (b) **Find a planted bug.** I change `Money.allocate` so the leftover paise go to the *last* people instead of the first. You find it, starting from the failing test, and fix it.
-   - (c) **A Spring bean of your own.** Add an `InfoContributor` that shows the database's version (from `select version()`) in `/actuator/info`, with a test. It touches dependency injection, the database and Actuator in about 20 lines. **My recommendation**, because Spring is the newest part for you.
-3. **Explain back.** Answer the five questions below in your own words in `docs/learning-log.md`. A shaky answer means we go over that part again, not merge.
+1. **Review, before you merge.** Ask at least three questions or leave three comments on each of my PRs. I answer them, and change the PR where you're right, before you merge it.
+2. **Your turn, before the next round.** The round's assignment, bug hunt or experiment (Part 2). This replaces Week 1's single "change it yourself": you now do one in every round.
+3. **Explain back, as you go.** Each of the five questions below belongs to a round. Answer it in your own words in `docs/learning-log.md` when that round is done. A shaky answer means we go over that part again before the next round starts.
 
 ### Five explain-back questions
 
-1. **Money.** Why is money a `Long` of paise, and not a `Double` or a `BigDecimal`? What does `Money.allocate` do with ₹100 ÷ 3, why does the extra paisa go to the first person, and what would go wrong with plain rounding? Why can a `Money` be negative?
-2. **Splits.** How does the Strategy pattern show up in our split code? Why is `SplitStrategy` a *sealed* interface, and why does `split` return a `SplitResult` instead of throwing an exception when the amounts don't add up?
-3. **Spring Boot.** What happens between typing `./gradlew bootRun` and seeing "Started BackendApplication"? Explain starters, auto-configuration and the container in your own words, and compare the container with Hilt.
-4. **Database.** Why do we change the database only through Flyway migrations? What happens if you edit `V1` after it has run, and why is that good? Why do our tests use Testcontainers with a real PostgreSQL instead of H2?
-5. **Production habits.** What does each profile change, and where do the staging and production passwords come from? Follow one failed request: where does its request ID come from, where does it appear, and what does the phone receive? Why doesn't the liveness check include the database?
+1. **Money** (after round 2). Why is money a `Long` of paise, and not a `Double` or a `BigDecimal`? What does `Money.allocate` do with ₹100 ÷ 3, why does the extra paisa go to the first person, and what would go wrong with plain rounding? Why can a `Money` be negative?
+2. **Splits** (after round 3). How does the Strategy pattern show up in our split code? Why is `SplitStrategy` a *sealed* interface, and why does `split` return a `SplitResult` instead of throwing an exception when the amounts don't add up?
+3. **Spring Boot** (after round 4). What happens between typing `./gradlew bootRun` and seeing "Started BackendApplication"? Explain starters, auto-configuration and the container in your own words, and compare the container with Hilt.
+4. **Database** (after round 6). Why do we change the database only through Flyway migrations? What happens if you edit `V1` after it has run, and why is that good? Why do our tests use Testcontainers with a real PostgreSQL instead of H2?
+5. **Production habits** (after round 8). What does each profile change, and where do the staging and production passwords come from? Follow one failed request: where does its request ID come from, where does it appear, and what does the phone receive? Why doesn't the liveness check include the database?
 
 ---
 
 ## Part 5: Decide
 
-### Your part this week (about 8 to 10 hours)
+### Your part this week (about 13 hours)
 
-1. Read this doc and question anything (about 2 to 2.5 hours).
+1. Read this doc and question anything (about 2.5 hours).
 2. Answer the open decisions below, or say "go with the recommendations".
-3. Set up your laptop for the backend (about 30 to 45 minutes):
+3. **Create the backend repo** (5 minutes):
+   - Open [New repository](https://github.com/new) on GitHub. Owner `jeevandaka`, name `hisab-backend`, **Private**, and tick **Add a README**, so that `main` exists for the first PR. Leave the `.gitignore` and the licence empty: round 4 adds them.
+   - If the Claude GitHub App has access to selected repositories only, add `hisab-backend` in its settings on GitHub.
+   - Tell me, and I add it to the project, so that every thread can work in it.
+4. **Set up your laptop for the backend** (about 30 to 45 minutes):
    - **Docker Desktop**, from docker.com. It's free for personal projects. On Windows, let it use WSL 2 when it asks; virtualisation must be switched on in the BIOS. Check it works with `docker run --rm hello-world`.
-   - **IntelliJ IDEA.** The free tier is enough. Open the `backend/` folder, not the repo's top folder, the same way you open `android/` in Android Studio.
+   - **IntelliJ IDEA.** The free tier is enough. You'll open the `hisab-backend` folder in it, the same way you open `android/` in Android Studio.
    - **JDK 25.** IntelliJ downloads it for you. In **File → Project Structure**, open the SDK list, choose **Download JDK**, then version 25 from Eclipse Temurin.
-4. Say "go". I then open the PRs in the order of Part 2.
-5. Review the PRs (about 3 hours), make your Gate 2 change (1 to 2 hours), answer the five questions (1 hour), and run the backend once on your laptop, with both drills (30 minutes).
+5. Say "go". I open round 1's PR, and we go round by round (Part 2).
+
+| Your time | Hours |
+| --- | --- |
+| Read and question this doc | 2.5 |
+| Create the repo, and set up your laptop | 0.75 |
+| Review eight PRs | 3 |
+| Your two PRs | 2.5 |
+| Three bug hunts | 2.25 |
+| Three experiments, and the health drill | 1 |
+| Five questions | 1 |
+| **In all** | **about 13, so this week likely runs 8 to 10 days** |
 
 ### Open decisions
 
@@ -1321,17 +1669,23 @@ Nothing merges until all three are done.
 | 4 | What `V1` creates (Plan update 2) | **No tables: only the starting point** | Each table arrives with its own feature and design, starting with `users` in Week 4 |
 | 5 | A currency field in `Money` (Plan update 3) | **No: INR only** | Several currencies are a non-goal, and a field nobody reads is a field nobody tests |
 | 6 | Test library for `:core:model` | **JUnit 6**, like the backend | Table-style tests suit money; the Android UI tests stay on JUnit 4, which Robolectric needs |
+| 7 | The backend repo's name, and what stays in `hisab` (Plan update 4) | **`hisab-backend`; `hisab` keeps the app and every doc** | No renames, so no link breaks, and the plan and the week docs keep one home |
+| 8 | How bug hunts arrive | **As practice PRs, labelled `practice` and never merged** | Like catching a teammate's bug in review, and `main` never holds a planted bug |
+| 9 | Pace: the new loop adds about 4 hours a week (Plan update 5) | **Let a week run longer when its tasks need it, and look at the calendar again after Week 3** | Learning is the point; cutting your tasks to keep the dates would undo what you asked for |
 
 ### Everything decided, at a glance
 
 | Topic | Decision |
 | --- | --- |
-| Backend | Java 25, Spring Boot 4.2, Spring MVC, Gradle with Kotlin build scripts; its own build in `backend/` |
+| Repos | `hisab`: the Android app and every doc. `hisab-backend`: the backend, with its own CI, README, `CLAUDE.md`, PR template and brand guard |
+| Way of working | Part 0 first (requirements and flows); one PR at a time; every round ends with your turn; the five questions answered round by round |
+| Bug hunts | Practice PRs labelled `practice`, never merged; you fix the root cause on the PR's branch, with a regression test |
+| Backend | Java 25, Spring Boot 4.2, Spring MVC, Gradle with Kotlin build scripts, in its own repo |
 | Packages | By feature, under `com.jeevandaka.hisab`; `common` for pieces every feature uses. Main class `BackendApplication` |
 | Profiles | `local` (the default), `staging`, `prod`. Staging differs from prod only in Swagger UI |
 | Secrets | Environment variables on servers; never in git. The local database's password is a throwaway |
 | Database | PostgreSQL 18, the same Debian-based image on your laptop, in tests and on the server |
-| Local services | `backend/compose.yaml`, started for you by Spring Boot's Docker Compose support (development only) |
+| Local services | `compose.yaml` in `hisab-backend`, started for you by Spring Boot's Docker Compose support (development only) |
 | Migrations | Flyway, plain SQL, never edited after running; `V1` marks the start; `clean` stays off |
 | Data access | Only the connection pool this week. JPA arrives with the first entity in Week 4 |
 | Health | Actuator `health` and `info` only; liveness without the database, readiness with it; details on your laptop only |
@@ -1341,7 +1695,7 @@ Nothing merges until all three are done.
 | Backend tests | JUnit 6, AssertJ, MockMvc, Testcontainers with PostgreSQL 18; no H2 |
 | Formatting | Spotless with google-java-format (Java) and ktlint (Kotlin build scripts) |
 | Java style | No Lombok: records cover most of it, and you must be able to read every line. Packages marked `@NullMarked` |
-| CI | `backend.yml`, with the same "did my folder change?" trick as `android.yml`; the brand guard covers `backend/` |
+| CI | `backend.yml` in `hisab-backend`, on every PR and every push to `main`, with its own brand guard; `android.yml` in `hisab` also runs `:core:model`'s tests |
 | Redis | Week 14, with rate limiting |
 | `:core:model` | Pure Kotlin, through a new `hisab.jvm.library` convention plugin; depends on nothing; JUnit 6 |
 | Money | A value class over `Long` paise; signed; exact arithmetic; no currency field; formatted only on screen |
@@ -1377,13 +1731,13 @@ A **seam** is a planned joint where a future change can plug in without tearing 
 | --- | --- | --- | --- |
 | Sign-in and security | No | `common` is ready for shared pieces, and `RequestIdFilter` runs before Spring Security's filters will, so sign-in errors get IDs too | Week 4 |
 | JPA and the first table | No | The connection pool and Flyway work; `users` becomes `V2` | Week 4 |
-| The API contract and its CI check | No | springdoc already publishes the live description at `/v3/api-docs` | Week 3 |
+| The API contract, its CI check, and where it lives now that there are two repos | No | springdoc already publishes the live description at `/v3/api-docs` | Week 3 |
 | Request IDs from the phone | No | The backend accepts a safe `X-Request-Id`; the app's network layer sends one | Week 4 |
-| The server checking splits | No | Two options, decided in the Week 6 doc: a small Java copy of the rules, with one shared table of test cases that both test suites read, or the backend reusing `:core:model` as a library (Kotlin runs on the JVM; value classes would need a little care from Java) | Week 6 |
+| The server checking splits | No | Two options, decided in the Week 6 doc: a small Java copy of the rules, with one shared table of test cases that both test suites read, or the backend reusing `:core:model` as a library (Kotlin runs on the JVM; value classes would need a little care from Java). With two repos, reusing it means publishing it as a package, for example to GitHub Packages | Week 6 |
 | Redis and rate limits | No | One more service in `compose.yaml` and one starter; Redis or Valkey decided then | Week 14 |
 | Tracing (OpenTelemetry) | No | A trace ID can sit next to the request ID in MDC | With monitoring, from Week 10 |
 | A Docker image and the staging server | No | `bootJar` already makes one runnable file; the `staging` profile reads everything from the environment | Week 10 |
-| The product name on the server | No | The backend never types it, and the brand guard now checks `backend/`. Web pages that need the name (Week 13) get one setting for it | Week 13 |
+| The product name on the server | No | The backend never types it, and its own brand guard checks that. Web pages that need the name (Week 13) get one setting for it | Week 13 |
 | A shared Kotlin module for other platforms | No | `:core:model` is pure Kotlin. Only the JVM's `Math.addExact` family would need swapping | Week 25 |
 
 ### C. Risks
@@ -1392,7 +1746,10 @@ A **seam** is a planned joint where a future change can plug in without tearing 
 | --- | --- |
 | Spring Boot's auto-configuration hides what's happening | Every PR walkthrough names the auto-configuration at work, and `--debug` prints why each piece was set up |
 | Docker is new on your laptop, and Windows needs WSL 2 | The setup in Part 5 comes first; Docker Compose and Testcontainers use the same Docker, so one working install covers both |
-| The week has two tracks and is big | The minimum is defined (Part 2); the split strategies and Problem Details can move to Week 3 |
+| The week has two tracks, and the new loop makes it longer | The minimum is defined (Part 2): rounds 3, 7 and 8 can move to Week 3. Decision 9 covers the calendar |
+| The two repos drift apart | From Week 3 the API contract is the bridge, and each side's CI checks itself against it; each repo's README links to the other; the week docs cover both |
+| A bug hunt takes far longer than planned | Three hints, from gentle to strong: after 30 minutes, open the next one; after an hour, ask me. Getting stuck is part of the practice |
+| Waiting for you between rounds slows the week | That's the trade you chose: one PR at a time, so each one is understood. Rounds are small, so a round can fit into an evening |
 | Spring Boot 4.2.0 is a `.0` release | We take the newest patch on the code day, and Testcontainers tests catch startup problems early |
 | google-java-format 2.0 is very new | It only formats code; if Spotless doesn't support it yet, we use the newest 1.x |
 | A pure Kotlin module next to AGP 9's built-in Kotlin | Declaring the Kotlin JVM plugin once at the top of the build keeps one Kotlin version, which Android's migration guide describes. CI proves it on the first PR |
@@ -1409,15 +1766,19 @@ A **seam** is a planned joint where a future change can plug in without tearing 
 | **Allocate** | Split an amount into parts that add up exactly, giving the leftover paise to the first people |
 | **Application context** | Spring's container: the store of the objects (beans) it builds and hands out. Like Hilt's component |
 | **AssertJ** | A Java library for readable test checks, such as `assertThat(x).isEqualTo(y)` |
+| **Assignment** (in this plan) | A small piece of real code that you write yourself, with tests, in a PR of your own |
 | **Auto-configuration** | Spring Boot creating beans for you when it sees a library and the settings it needs |
 | **Backend** | The program on an always-on computer that phones talk to and that keeps the shared data. Also called the server |
 | **Basis point** | One hundredth of a percent. 100% is 10,000 basis points, and 33.33% is 3333 |
 | **Bean** | An object that Spring builds and manages |
 | **BOM** (bill of materials) | A list of library versions that work together, such as Spring Boot's or Compose's |
 | **Boxing** | Wrapping a simple value, such as a `Long`, in a small object. A value class is boxed when it's put in a list |
+| **Breakpoint** | A line where the debugger pauses the running code, so you can look at every value |
+| **Bug hunt** (in this plan) | A practice PR that hides one real bug, for you to find and fix |
 | **Checked exception** | In Java, an exception that the compiler forces you to catch or declare. Kotlin has none |
 | **Checksum** | A short fingerprint of a file's content. Flyway keeps one per migration to spot edits |
 | **Code-first** | Writing the code first and generating the API description from it |
+| **Component scan** | Spring searching our code for classes marked `@Component` (or `@Service`, `@RestController`, …), to build them as beans |
 | **Composition** (in LLD) | A "made of" link where the part can't live without the whole |
 | **Connection pool** | A set of open database connections that requests borrow and give back, because opening a new one each time is slow. Ours is HikariCP |
 | **Constructor injection** | A class receives what it needs through its constructor. The recommended kind of dependency injection |
@@ -1429,15 +1790,20 @@ A **seam** is a planned joint where a future change can plug in without tearing 
 | **Docker Compose** | A tool that starts several containers from one file, `compose.yaml` |
 | **Docker Hub** | The public store of Docker images |
 | **Domain model** | The classes that hold the business rules, such as `Money` and the splits |
+| **Draft PR** | A PR marked "not ready yet". It can't be merged until someone marks it ready |
 | **DTO** (data transfer object) | A class shaped like the JSON that the API sends or receives |
 | **ECS** (Elastic Common Schema) | A common shape for JSON log lines. Spring Boot can write it with no extra library |
 | **Endpoint** | One address of the API, such as `GET /actuator/health` |
 | **Entity** | An object whose identity stays the same when its data changes, such as expense #123. Also, a class shaped like a database row |
 | **Environment variable** | A named setting that the operating system hands a program when it starts. Where server secrets live |
 | **Exact arithmetic** | Maths that stops with an error instead of silently wrapping round when a number gets too big, such as `Math.addExact` |
+| **Experiment** (in this plan) | A 10 to 20 minute try-it-yourself task, with no PR |
 | **Fat jar** | One file with our code, every library and Tomcat, started with `java -jar` |
 | **Filter** | Code that sees every request before (and after) Spring's front desk does |
+| **Five whys** | Asking "why?" again and again, to get from what you see (the symptom) to the root cause |
 | **Flyway** | The tool that runs our database migrations in order and records them |
+| **Functional requirement** (FR) | Something the system must do, written so that you can check it, such as "₹100 ÷ 3 = 3334 + 3333 + 3333 paise" |
+| **git bisect** | A git command that finds the commit that broke something, by halving the history again and again |
 | **H2** | A small in-memory Java database, often used in tests. It behaves differently from PostgreSQL, so we avoid it |
 | **Health check** | An address that says whether the app is OK |
 | **HikariCP** | The connection pool that Spring Boot uses by default |
@@ -1445,6 +1811,7 @@ A **seam** is a planned joint where a future change can plug in without tearing 
 | **Image** (Docker) | A packed program with everything it needs, such as `postgres:18`. Like an APK |
 | **Immutable** | Can't be changed after it's made. Changing it means making a new one |
 | **Integration test** | A test of several parts working together. Here, the whole backend with a real database |
+| **Issue** (GitHub) | A ticket in a repo: a bug report, a task or an idea |
 | **Jackson** | The library that turns Java objects into JSON and back |
 | **JDBC** | Java's basic way of talking to a database |
 | **JPA** | A Java standard (used through Hibernate) for mapping classes to tables. It arrives in Week 4 |
@@ -1456,23 +1823,32 @@ A **seam** is a planned joint where a future change can plug in without tearing 
 | **MDC** (Mapped Diagnostic Context) | The logging library's notebook for the current request. Values in it appear on every log line |
 | **Migration** | A numbered SQL file that makes one change to the database's shape |
 | **MockMvc** | A Spring test tool that sends fake requests to the web layer without starting a real server |
+| **Monorepo** | One repo that holds several projects. Week 1 planned one; from Week 2 we use two repos |
+| **Non-functional requirement** (NFR) | How well the system must work: exact, safe, tested, quick to check |
 | **Open/closed principle** | Code should be open to new kinds (a new split) without changes to the old ones |
 | **OpenAPI** | A standard file format that describes an API: its addresses, inputs, outputs and errors |
 | **Overflow** | A number getting too big for its type and wrapping round to a wrong value |
 | **Package by feature** | One folder per feature (group, expense), each holding its own controller, service and repository |
 | **Package-private** | Java's default visibility: visible only inside the same package |
 | **Parameterized test** | One test that runs over many rows of inputs and expected answers |
+| **Polyrepo** | Separate repos, one per project, such as `hisab` and `hisab-backend` |
 | **PostgreSQL** (Postgres) | The database we use |
+| **Postmortem** | A short, blameless write-up after a serious bug: what happened, and what let it through |
+| **Practice PR** | A PR labelled `practice` that's never merged. Bug hunts use them |
 | **Problem Details** | The standard JSON shape for API errors, from RFC 9457 |
 | **Profile** | A named set of settings (`local`, `staging`, `prod`) chosen when the backend starts |
 | **Property test** | A test that checks a rule ("shares always add up") over thousands of random inputs |
 | **Readiness** | The question "can the app serve requests right now?". If not, send traffic elsewhere for a while |
 | **Record** | Java's version of a Kotlin `data class` |
+| **Regression test** | A test that stops a fixed bug from coming back |
 | **Repository** | The class that reads and writes one kind of data in the database |
+| **Reproduce** | Make a bug happen on purpose, every time |
 | **Request ID** | A random label for one request, printed on every log line about it and sent back to the caller |
 | **Response** | What the backend sends back: a status code, headers and usually a JSON body |
 | **Result type** | A return value that says "it worked, here's the answer" or "it didn't, here's why", instead of throwing |
 | **RFC** | A numbered internet standard, written by the IETF |
+| **Root cause** | The real reason for a bug, found by asking "why?" until the answers stop |
+| **Round** (in this plan) | One PR from me, then your turn |
 | **Schema** | The shape of the database: its tables, columns and rules |
 | **Sealed interface** | An interface whose kinds are all known to the compiler, so a `when` must handle every kind |
 | **Service** | The class that runs one feature's steps, with transactions and permission checks |
@@ -1482,6 +1858,7 @@ A **seam** is a planned joint where a future change can plug in without tearing 
 | **Spring Framework** | The big Java toolbox underneath Spring Boot |
 | **Spring MVC** | Spring's web part, which gives each request its own thread |
 | **springdoc** | The library that produces the OpenAPI description and Swagger UI from our Spring code |
+| **Stack trace** | The list of calls that led to an error, printed with it. Read it from the first line that's in our code |
 | **Starter** | One dependency that brings a matching set of libraries for one job |
 | **Status code** | The number in a response that says how it went: 200 OK, 404 not found, 409 conflict, 500 a bug on the server, 503 not available |
 | **Strategy pattern** | Several interchangeable ways of doing a job, behind one interface; the caller picks one |
