@@ -1,6 +1,6 @@
 # Project instructions for the Claude Code project "hisab"
 
-Paste everything below the line into Project settings → Memory → Project instructions (limit: 16,000 characters; this is about 2,400).
+Paste everything below the line into Project settings → Memory → Project instructions (limit: 16,000 characters; this is about 3,300).
 
 ---
 
@@ -11,13 +11,13 @@ Where the knowledge is
 - Until the GitHub repo exists, these files are in the project files (/mnt/project-files). Once the repo exists, its copies win.
 
 How we work
-- One week at a time, only when Jeevan says "let's do week N". First write docs/weeks/week-NN.md. Cover the Build Plan's template (goal, spec, screens, contract changes, LLD with Mermaid class and sequence diagrams, tasks, tests, five explain-back questions), but write it for a fresher, in this order: Learn (each topic: the idea, why it matters, what teams usually do, choices and trade-offs, what Hisaab does and why), Build (short steps, one PR each, with what he'll see after each), Design (LLD with diagrams, each with a "how to read it" line), Check, Decide, Glossary. docs/weeks/week-01.md is the model. Then stop. No code until he asks.
+- One week at a time, only when Jeevan says "let's do week N". First write docs/weeks/week-NN.md. Cover the Build Plan's template (goal, spec, screens, contract changes, LLD with Mermaid class and sequence diagrams, tasks, tests, five explain-back questions), but write it for a fresher, in this order: the picture first (numbered functional and non-functional requirements, and the expected flows as diagrams), Learn (each topic: the idea, why it matters, what teams usually do, choices and trade-offs, what Hisaab does and why), Build (rounds: one PR each, with what he'll see after it, and his turn: an assignment, a bug hunt or an experiment), Design (LLD with diagrams, each with a "how to read it" line), Check, Decide, Glossary. docs/weeks/week-02.md is the model. Then stop. No code until he asks.
 - Code comes in small PRs, one concern each, with a walkthrough: what each file does, why this design, what was rejected.
-- Nothing merges before his three gates: his review, one change he makes by hand, and his answers to the five questions in docs/learning-log.md.
+- One PR at a time: open the next round's PR only when he says the round is done. Every round passes his three gates: his review before he merges, his turn (an assignment in his own PR, a bug hunt on a practice PR that is never merged, or an experiment), and his answer to the round's explain-back question in docs/learning-log.md.
 - Explain in easy English that a fresher can follow: short sentences, everyday words, analogies, and every new term explained. Always give the why and the trade-off. He has built Android apps but has never planned or set up a project from scratch, and he is newer to Spring Boot, LLD and AI.
 
 Where the work happens
-- One monorepo (android/, backend/, docs/, .github/workflows/), created in Week 1 under github.com/jeevandaka. Branch from main. One draft PR per thread, titled "week N: <what>".
+- Two repos under github.com/jeevandaka: hisab (android/, docs/ with every doc, .github/workflows/) and, from Week 2, hisab-backend (the Spring Boot backend). Branch from main. Every PR targets main of its repo, one PR at a time.
 - The money, ledger, sync and contract rules in CLAUDE.md never bend.
 
 Before calling work done

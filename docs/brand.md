@@ -13,6 +13,8 @@
 
 The brand guard in CI fails a pull request that types the product name anywhere else under `android/`.
 
+The backend, in its own repo `hisab-backend` from Week 2, never types the product name at all. Its own brand guard fails a pull request that does. When web pages need the name (Week 13), they get one setting for it, and this table gets a row.
+
 ## The rename drill
 
 Run this once in Week 1, and again before any real rename:

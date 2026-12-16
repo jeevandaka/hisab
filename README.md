@@ -6,7 +6,11 @@ The code for **Hisaab** (a working name), an Android app that splits group expen
 
 ## Status
 
-Week 1 (6 to 13 Dec 2026): setting up the repo, the Android project, the design system and the automatic checks. The plan: [`docs/weeks/week-01.md`](docs/weeks/week-01.md).
+Week 1 (6 to 15 Dec 2026), done: the repo, the Android project, the design system and the automatic checks. The plan: [`docs/weeks/week-01.md`](docs/weeks/week-01.md).
+
+Week 2 (from 16 Dec 2026): the backend skeleton (Spring Boot, PostgreSQL, health checks, one shape for errors) and the money rules (`Money` and the three ways to split a bill). The plan: [`docs/weeks/week-02.md`](docs/weeks/week-02.md).
+
+The backend lives in its own repo, [`hisab-backend`](https://github.com/jeevandaka/hisab-backend), from Week 2. This repo holds the Android app and every doc, backend weeks included ([ADR 0002](docs/adr/0002-separate-repos.md)).
 
 ## Where things are
 
@@ -20,6 +24,8 @@ Week 1 (6 to 13 Dec 2026): setting up the repo, the Android project, the design 
 | `docs/brand.md` | Where the product name lives, and what a rename touches |
 | `docs/adr/` | One-page records of the big decisions |
 | `docs/HANDOFF.md` | How the plan was made, and the decisions behind it |
+| `docs/learning-log.md` | Explain-back answers, and notes from each week's tasks |
+| [`hisab-backend`](https://github.com/jeevandaka/hisab-backend) | The Spring Boot backend, in its own repo |
 
 ## Run the app on your phone
 
