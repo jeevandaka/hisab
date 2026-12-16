@@ -87,7 +87,7 @@ Then filter the nouns:
 | `Membership` | group, user, role, joinedAt | `isAdmin()` | Link entity |
 | `Expense` | id, group, description, total, paidBy, category, date, shares, version | Checks the shares add up to the total | Entity |
 | `ExpenseShare` | user, amount | — | Part of an Expense |
-| `Money` | paise (`Long`), currency | `plus`, `minus`, `allocate(n)` | Value object |
+| `Money` | paise (`Long`), signed; INR only, so no currency field (Week 2) | `plus`, `minus`, `allocate(n)` | Value object |
 | `SplitStrategy` | — | `split(total, participants)` | Interface |
 | `EqualSplit`, `ExactSplit`, `PercentSplit` | Their inputs | Implement `split` | Strategies |
 | `Settlement` | id, group, from, to, amount, method | — | Entity |
@@ -120,7 +120,8 @@ Then filter the nouns:
 | Rule | Lives in | Why there |
 | --- | --- | --- |
 | Shares add up exactly to the total | `Expense` (its factory) | The class that owns the data guards it |
-| Amounts are never negative or fractional paise | `Money` | Bad money can't even be created |
+| Amounts are whole paise, never fractions | `Money` (it holds only a `Long`) | Bad money can't even be created |
+| An expense total is above zero, and no share is below zero (balances can be negative) | The split strategies, then `Expense` (Week 6) | A balance of −₹400 must be possible; a −₹400 expense must not. Changed in Week 2 |
 | Payer and participants are group members | `AddExpenseUseCase` | It needs a membership lookup, which `Expense` shouldn't do |
 | One transaction's ledger entries sum to zero | `LedgerService` | It's the only code that writes entries |
 | All balances in a group sum to zero | A test | Proof that the whole system is consistent |
@@ -342,8 +343,8 @@ android {
 
 - `application.yml` holds shared settings; `application-local.yml`, `application-staging.yml` and `application-prod.yml` hold only the differences.
 - Secrets (DB password, JWT signing key, LLM API key) come from environment variables, never git: `spring.datasource.password: ${DB_PASSWORD}`.
-- Typed settings use `@ConfigurationProperties`, for example `hisaab.jwt.access-ttl: 15m` — set it to `1m` in `local` to test token refresh.
-- `local` runs Postgres and Redis through `docker-compose.yml`. Tests use Testcontainers with real Postgres, not H2, which behaves differently.
+- Typed settings use `@ConfigurationProperties`, for example `hisab.jwt.access-ttl: 15m` — set it to `1m` in `local` to test token refresh.
+- `local` runs Postgres through `compose.yaml`, which Spring Boot's Docker Compose support starts for you; Redis joins in Week 14, with rate limiting. Tests use Testcontainers with real Postgres, not H2, which behaves differently.
 - Pick the Spring Boot version your Spring AI release supports: Spring AI 2.0 targets Boot 4.0 and 4.1 ([Spring AI 2.0 release post](https://spring.io/blog/2026/06/12/spring-ai-2-0-0-GA-available-now/)).
 
 ### CI/CD pipeline (GitHub Actions)
@@ -442,7 +443,7 @@ Each week lists what to learn, what to build, the minimum if the week goes badly
 ### Week 2 (14 Dec) — Foundations II: backend skeleton and money logic
 
 - **Learn:** Spring Boot project anatomy; profiles; Flyway; Docker Compose; Testcontainers; value objects; the Strategy pattern.
-- **Build:** a Spring Boot 4 app (Java 21+, Gradle) with `local`, `staging` and `prod` profiles; Postgres and Redis in Docker Compose; Flyway `V1`; Actuator health; Swagger UI; `ProblemDetail` errors; request-ID logging; the first Testcontainers test; a `backend.yml` CI workflow. In `:core:model`: `Money` and the three split strategies, with tests.
+- **Build:** a Spring Boot 4 app (Java 21+, Gradle) with `local`, `staging` and `prod` profiles; Postgres in Docker Compose (Redis moved to Week 14, its first user); Flyway `V1`; Actuator health; Swagger UI; `ProblemDetail` errors; request-ID logging; the first Testcontainers test; a `backend.yml` CI workflow. In `:core:model`: `Money` and the three split strategies, with tests.
 - **Minimum:** the backend runs on Postgres + `Money` with tests.
 - **Interview payoff:** "How do you structure a Spring Boot service?"; "Why is money a `Long`?"
 
@@ -556,7 +557,7 @@ These weeks turn the working app into a released product, then add the first AI 
 ### Week 14 (8 Mar) — Performance and security
 
 - **Learn:** R8 keep rules; Baseline Profiles; Macrobenchmark; StrictMode; LeakCanary; OWASP API basics; rate limiting.
-- **Build:** measure cold start with Macrobenchmark, add a Baseline Profile, measure again; LeakCanary and StrictMode in `dev`; Remote Config with `min_supported_version` and the kill switches; backend rate limits (Bucket4j + Redis) on auth and write endpoints; Dependabot; a nightly Postgres backup plus one test restore. Stretch: a Play Integrity check on sign-in.
+- **Build:** measure cold start with Macrobenchmark, add a Baseline Profile, measure again; LeakCanary and StrictMode in `dev`; Remote Config with `min_supported_version` and the kill switches; backend rate limits (Bucket4j + Redis) on auth and write endpoints, with Redis added to `compose.yaml` now that it has a user (Redis or Valkey, decided in the Week 14 doc); Dependabot; a nightly Postgres backup plus one test restore. Stretch: a Play Integrity check on sign-in.
 - **Minimum:** the Baseline Profile + before/after numbers.
 - **Interview payoff:** "How did you improve startup time?" — answered with your own numbers.
 

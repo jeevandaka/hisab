@@ -6,7 +6,9 @@ The code for **Hisaab** (a working name), an Android app that splits group expen
 
 ## Status
 
-Week 1 (6 to 13 Dec 2026): setting up the repo, the Android project, the design system and the automatic checks. The plan: [`docs/weeks/week-01.md`](docs/weeks/week-01.md).
+Week 1 (6 to 15 Dec 2026), done: the repo, the Android project, the design system and the automatic checks. The plan: [`docs/weeks/week-01.md`](docs/weeks/week-01.md).
+
+Week 2 (from 16 Dec 2026): the backend skeleton (Spring Boot, PostgreSQL, health checks, one shape for errors) and the money rules (`Money` and the three ways to split a bill). The plan: [`docs/weeks/week-02.md`](docs/weeks/week-02.md).
 
 ## Where things are
 

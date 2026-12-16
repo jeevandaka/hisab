@@ -23,11 +23,12 @@ Hisaab is an Android app (Kotlin + Jetpack Compose) with a Spring Boot backend a
 - **He practises LLD separately.** In week docs, show how a design was reached (use cases → classes → relationships → rules), not only the final diagram.
 - **Be honest about gaps.** If something is uncertain, version-dependent or a guess, say so and check current docs.
 
-## Status (6 Dec 2026)
+## Status (16 Dec 2026)
 
 - Stage 0 (product and design) is done: Build Plan, Product Spec and key UI designs.
-- **Now: Week 1 — Setting up the project** (`docs/weeks/week-01.md`): the repo, the Android skeleton with `dev` / `staging` / `prod` flavors, the design system in Compose, and CI. Started Sun 6 Dec 2026.
-- The code arrives in small PRs, in the order of Part 2 of the week doc.
+- Week 1 — Setting up the project (`docs/weeks/week-01.md`): merged into `main` by 15 Dec 2026, in nine PRs.
+- **Now: Week 2 — The backend skeleton and the money rules** (`docs/weeks/week-02.md`): a Spring Boot 4.2 backend in `backend/` with PostgreSQL, Flyway, health, Problem Details, request IDs, Testcontainers and its own CI check; `Money` and the equal, exact and percent splits in `:core:model`. Doc written Wed 16 Dec 2026, waiting for Jeevan's questions. No code until he asks.
+- The code arrives in small PRs, in the order of Part 2 of the week doc. Every PR targets `main`.
 
 ## Where things are
 
